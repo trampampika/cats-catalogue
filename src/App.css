@@ -1,0 +1,6 @@
+.card:hover,
+.btn:hover,
+.input-wrapper:hover,
+.widget:hover {
+  border-color: lightblue;
+}
