@@ -7,7 +7,6 @@ export const searchСontainerStyle: CSSProperties = {
   justifyContent: "center",
   width: "100%",
   boxSizing: "border-box",
-    outline: '2px dashed #ff0000',
 };
 
 export const inputStyle: CSSProperties = {

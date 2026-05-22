@@ -7,7 +7,7 @@ import {
   colorToKeywords,
 } from "../consts/unsorted_consts";
 
-const DESIRED_CAT_COUNT = 15;
+const DESIRED_CAT_COUNT = 55;
 const imagesModules: Record<string, string> = import.meta.glob(
   "../catPic/*.jpg",
   {
@@ -33,6 +33,7 @@ export function createCatFromImage(imgPath: string) {
   return {
     id: generateId(),
     img: imgPath,
+    age: Math.floor(Math.random() * 41),
     name: names[Math.floor(Math.random() * names.length)],
     requestType:
       requestTypesOptions[Math.floor(Math.random() * requestTypesOptions.length)],

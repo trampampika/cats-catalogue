@@ -88,20 +88,20 @@ body::after {
 
 /* index.css или App.css */
 .cells-grid-wrapper {
-  padding-top: 40px;
   display: flex;
-  gap: 16px;
 }
 
 
 .cat-cells-grid-wrapper {
   display: grid;
-  grid-template-columns: repeat(4, 40%); /* 3 колонки */
-  grid-template-rows: auto;              /* строки подстраиваются под контент */
-  align-items: start;                    /* отключает вертикальное растягивание ячеек */
-  align-content: start;                  /* запрещает распределение лишнего пространства между строками */
-  gap: 16px;                             /* фиксированный отступ, не будет "гулять" */
-  height: fit-content;                   /* контейнер не растягивается пустым пространством */
+  grid-template-columns: repeat(4, 1fr); /* ← ИСПРАВЛЕНО */
+  grid-template-rows: auto;
+  align-items: start;
+  align-content: start;
+  gap: 16px;
+  max-height: 830px;
+  width: 900px;
+  overflow-x: hidden;
 }
 
 /* Адаптив для мобильных */

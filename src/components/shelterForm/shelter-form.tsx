@@ -1,12 +1,13 @@
 import "../../app/App.css";
 import { useEffect } from "react";
-import { Controller, useForm, useWatch  } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { citiesRussia } from "./consts/citiesRussia.ts";
 import { ColorList } from "./ColorList.tsx";
 import { SpecialNeedsList } from "./SpecialNeedsList.tsx";
 import { AutocompleteInput } from "./AutocompleteInput";
+import { AgeRange } from './ageRange.tsx';
+
 import {
-  destinationOptions,
   options,
   specialNeedsOptions,
   catColorsList,
@@ -15,24 +16,20 @@ import {
 
 import type { ShelterFormProps, ShelterFilters } from "../../app/types";
 
-
-
 export const ShelterForm = ({
   initialFilters,
   onFilterChange,
-}: ShelterFormProps ) => {
-  const { control, register, handleSubmit,setValue } = useForm<ShelterFilters>({
+}: ShelterFormProps) => {
+  const { control, register, handleSubmit, setValue } = useForm<ShelterFilters>({
     defaultValues: initialFilters,
     mode: "onBlur",
   });
 
-  const [requestType, specialNeedsAccepted, needs, colors] = useWatch({
-     control,
-    name: ["requestType",
-    "specialNeeds",
-    "needs",
-    "color"],
-});
+  // ✅ Исправлено: добавлена переменная age (5-я по счёту)
+  const [requestType, specialNeedsAccepted, needs, colors, age] = useWatch({
+    control,
+    name: ["requestType", "specialNeeds", "needs", "color", "age"],
+  });
 
   useEffect(() => {
     if (requestType !== "meeting") {
@@ -42,7 +39,7 @@ export const ShelterForm = ({
   }, [requestType, setValue]);
 
   useEffect(() => {
-    if (!needs) return; // ✅ Ранний выход, если массив ещё не инициализирован
+    if (!needs) return;
 
     const hasLeukosis = needs.includes("leukosis");
     const hasOtherCats = needs.includes("has_other_cats");
@@ -80,7 +77,7 @@ export const ShelterForm = ({
           <select
             id="gender"
             {...register("gender")}
-            disabled={requestType === undefined || requestType === ''}
+            disabled={requestType === undefined || requestType === ""}
           >
             {requestType &&
               options[requestType]?.map((opt) => (
@@ -90,6 +87,19 @@ export const ShelterForm = ({
               ))}
           </select>
         </div>
+
+        {/* Возраст — Controller + AgeRange */}
+        <Controller
+          name="age"
+          control={control}
+          render={({ field }) => (
+            <AgeRange
+              value={field.value}      // ✅ передаём значение из формы
+              onChange={field.onChange} // ✅ передаём обработчик изменений
+              onBlur={field.onBlur}
+            />
+          )}
+        />
 
         {/* Город */}
         <div className="form-group">
@@ -105,24 +115,6 @@ export const ShelterForm = ({
               />
             )}
           />
-        </div>
-
-        {/* Место назначения */}
-        <div className="form-group">
-          <label htmlFor="destination">Место назначения</label>
-          <select
-            id="destination"
-            {...register("destination")}
-            disabled={!requestType}
-          >
-            <option value="">Выберите...</option>
-            {requestType &&
-              destinationOptions[requestType]?.map((opt: string) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-          </select>
         </div>
 
         {/* Особые потребности */}
@@ -147,13 +139,18 @@ export const ShelterForm = ({
                 options={specialNeedsOptions}
                 needs={needs}
                 isLeukosisSelected={isLeukosisSelected}
-                onToggle={(newNeeds: string[]) => {console.log('✅ onToggle вызван!', newNeeds); setValue("needs", newNeeds)}}
+                onToggle={(newNeeds: string[]) => {
+                  console.log("✅ onToggle вызван!", newNeeds);
+                  setValue("needs", newNeeds);
+                }}
               />
             </div>
           </div>
         )}
+
         {/* Цвета */}
         <div className="cells-grid-wrapper" style={divstyle}>
+          <label>Окрас</label>
           <ColorList
             colors={colors}
             catColorsList={catColorsList}

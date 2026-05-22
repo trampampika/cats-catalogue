@@ -7,6 +7,7 @@ export const CatCell = ({
   name,
   requestTypes,
   gender,
+  age,
   city,
   specialNeeds,
   color,
@@ -22,7 +23,7 @@ export const CatCell = ({
       <div style={getOverlayStyle(isHovered)}>
         <h3 style={{ margin: "0 0 10px 0" }}>{name}</h3>
         <p style={{ margin: 0 }}>
-          {requestTypes} {gender} {city} {specialNeeds} {color}
+          {requestTypes} {gender} {city} Возраст: {age} {specialNeeds} {color}
         </p>
       </div>
     </div>

@@ -2,6 +2,7 @@ export type RequestTypeKey = 'breeding' | 'meeting';
 export interface ShelterFilters {
   requestType?: RequestTypeKey | '';
   gender?: string;
+  age: [number, number];
   color?: string[];
   specialNeeds?: boolean;
   needs?: string[];
@@ -16,6 +17,7 @@ export interface Cat {
   id: string;
   img: string;
   name: string;
+  age: number;
   requestType: string;
   gender: string;
   city: string;

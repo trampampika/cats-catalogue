@@ -47,7 +47,7 @@ export const catColorsList = [
 
 export const divstyle: CSSProperties = {
   display: "flex",
+  flexDirection: "column",
   gap: "10px",
-  flexWrap: "wrap",
   marginTop: "10px",
 };

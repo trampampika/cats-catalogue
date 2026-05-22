@@ -1,5 +1,3 @@
-import type { ShelterFilters, RequestTypeKey, Cat } from '../types.ts';
-
 export const isCatMatchFilters = (cat: Cat, currentFilters: ShelterFilters): boolean => {
   const requestTypeMap: Record<RequestTypeKey, string> = {
     breeding: "Разведение",
@@ -7,9 +5,9 @@ export const isCatMatchFilters = (cat: Cat, currentFilters: ShelterFilters): boo
   };
 
   // 1. Проверка типа запроса
-  if (currentFilters.requestType) {
+  if (currentFilters.requestType && currentFilters.requestType !== "") {
     const expectedType = requestTypeMap[currentFilters.requestType];
-    if (!expectedType || cat.requestType !== expectedType) return false;
+    if (!expectedType || String(cat.requestType).trim() !== expectedType) return false;
   }
 
   // 2. Проверка пола
@@ -30,14 +28,21 @@ export const isCatMatchFilters = (cat: Cat, currentFilters: ShelterFilters): boo
     if (!cat.color || !currentFilters.color.includes(cat.color)) return false;
   }
 
-  // 4. Фильтр "особые потребности" (булево значение)
+  // 4. Фильтр "особые потребности" (boolean)
   if (currentFilters.specialNeeds === true) {
-    if (cat.specialNeeds !== true) return false;
+    const hasSpecialNeed = Array.isArray(cat.specialNeeds) 
+      ? cat.specialNeeds.length > 0 
+      : !!cat.specialNeeds && cat.specialNeeds !== "";
+    if (!hasSpecialNeed) return false;
   }
 
-  // 5. Фильтр по массиву needs (пересечение)
+  // 5. Фильтр по массиву needs (ИСПРАВЛЕНО: учитывает missing поле и specialNeeds)
   if (currentFilters.needs && currentFilters.needs.length > 0) {
-    if (!cat.needs || !cat.needs.some(need => currentFilters.needs!.includes(need))) {
+    const catNeedsList = Array.isArray(cat.needs) ? cat.needs :
+                         Array.isArray(cat.specialNeeds) ? cat.specialNeeds :
+                         (cat.specialNeeds ? [String(cat.specialNeeds)] : []);
+
+    if (!catNeedsList.some(need => currentFilters.needs!.includes(need))) {
       return false;
     }
   }
@@ -45,10 +50,22 @@ export const isCatMatchFilters = (cat: Cat, currentFilters: ShelterFilters): boo
   // 6. Проверка города
   if (currentFilters.city && currentFilters.city !== "") {
     const filterCityName = typeof currentFilters.city === 'object'
-      ? currentFilters.city.label
+      ? (currentFilters.city as any).label
       : currentFilters.city;
 
-    if (filterCityName && cat.city !== filterCityName) {
+    if (filterCityName && cat.city !== filterCityName) return false;
+  }
+
+  // 7. Проверка диапазона возраста
+  if (
+    currentFilters.age &&
+    Array.isArray(currentFilters.age) &&
+    currentFilters.age.length === 2
+  ) {
+    const [minAge, maxAge] = currentFilters.age;
+    const catAgeNum = typeof cat.age === 'string' ? parseInt(cat.age, 10) : cat.age;
+    
+    if (catAgeNum === undefined || isNaN(catAgeNum) || catAgeNum < minAge || catAgeNum > maxAge) {
       return false;
     }
   }
