@@ -1,3 +1,5 @@
+import type { MouseEventHandler } from "react";
+
 export interface CatCellProps {
   style?: React.CSSProperties;
   age: number;
@@ -7,4 +9,5 @@ export interface CatCellProps {
   city: string;
   specialNeeds: string;
   color: string;
+    onClick?: MouseEventHandler<HTMLDivElement>;
 }

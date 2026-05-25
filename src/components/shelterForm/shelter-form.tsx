@@ -94,6 +94,7 @@ export const ShelterForm = ({
           control={control}
           render={({ field }) => (
             <AgeRange
+            disabled={requestType === undefined || requestType === ""}
               value={field.value}      // ✅ передаём значение из формы
               onChange={field.onChange} // ✅ передаём обработчик изменений
               onBlur={field.onBlur}
@@ -152,6 +153,7 @@ export const ShelterForm = ({
         <div className="cells-grid-wrapper" style={divstyle}>
           <label>Окрас</label>
           <ColorList
+          disabled={requestType === undefined || requestType === ""}
             colors={colors}
             catColorsList={catColorsList}
             onToggle={(newColors: string[]) => setValue("color", newColors)}

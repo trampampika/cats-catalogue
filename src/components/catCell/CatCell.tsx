@@ -1,7 +1,5 @@
-import { useState } from "react";
-import { getOverlayStyle } from "./overlayStyle";
-import type { CatCellProps } from "./CatCellType.ts";
-
+import { useState } from 'react';
+import { getOverlayStyle } from './overlayStyle';
 export const CatCell = ({
   style,
   name,
@@ -11,12 +9,14 @@ export const CatCell = ({
   city,
   specialNeeds,
   color,
+  onClick,
 }: CatCellProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
     <div
-      style={style}
+      style={{ ...style, cursor: onClick ? "pointer" : "default" }} // 👈 Визуальный курсор
+      onClick={onClick} // 🔥 ГЛАВНОЕ ИСПРАВЛЕНИЕ: вешаем обработчик
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
