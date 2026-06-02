@@ -27,6 +27,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   onRemoveMeeting,
   onRemoveBreeding,
   onRemoveUserAdded,
+  onAddUserAdded,
   onCatClick,
   onPublishCat,
 }) => {
@@ -84,6 +85,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
           onCatClick={onCatClick}
           style={profileSectionHeaderStyle}
           onPublishCat={onPublishCat}
+          onAddUserAdded = {onAddUserAdded}
         />
       </div>
     </div>

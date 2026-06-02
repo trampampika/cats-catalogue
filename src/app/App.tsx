@@ -144,6 +144,7 @@ export default function App() {
               onRemoveMeeting={meetingHandlers.remove}
               onRemoveBreeding={breedingHandlers.remove}
               onRemoveUserAdded={userAddedHandlers.remove}
+              onAddUserAdded={userAddedHandlers.add}
               onCatClick={handleCatClick}
               onPublishCat={handlePublishCat}
             />
