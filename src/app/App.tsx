@@ -1,9 +1,10 @@
+// App.tsx
 import { useState, useMemo, useCallback } from "react";
 import { Routes, Route } from "react-router-dom";
 import { ShelterForm } from "../components/shelterForm/shelter-form.tsx";
 import { CatCell } from "../components/catCell/CatCell.tsx";
 import { isCatMatchFilters } from "./utils/filterCats.ts";
-import { searchСontainerStyle } from "../main_style.ts";
+import { searchContainerStyle } from "../main_style.ts";
 import { InputSearch } from "../app/inputSearch.tsx";
 import { INITIAL_CATS } from "./data/catGenerator.ts";
 import { INITIAL_FILTERS } from "./consts/filters.ts";
@@ -11,83 +12,70 @@ import { baseStyle } from "./consts/unsorted_consts.ts";
 import { CatDetailModal } from "../components/catDetailModal/CatDetailModal.tsx";
 import { ProfilePage } from "./profile/ProfilePage.tsx";
 import { ProfileIcon } from "./ProfileIcon.tsx";
-import type { ShelterFilters, Cat } from "./types.ts"; // 👈 импортируем Cat
+import type { ShelterFilters, Cat } from "./types.ts";
+import { useCatListHandlers } from "./utils/useCatListHandlers.ts";
 
 export default function App() {
-  // Фильтры и поиск
+  // === Фильтры и поиск ===
   const [filters, setFilters] = useState<ShelterFilters>(INITIAL_FILTERS);
   const [inputValue, setInputValue] = useState<string>("");
 
-  // Модалка с деталями кота
+  // === Модалка с деталями кота ===
   const [selectedCat, setSelectedCat] = useState<Cat | null>(null);
 
-  // 🔼 Списки котов в профиле (поднятый стейт)
+  // === Списки котов в профиле ===
   const [likedCats, setLikedCats] = useState<Cat[]>([]);
   const [catsForMeeting, setCatsForMeeting] = useState<Cat[]>([]);
   const [catsForBreeding, setCatsForBreeding] = useState<Cat[]>([]);
   const [userAddedCats, setUserAddedCats] = useState<Cat[]>([]);
 
-  // 🔼 Хендлеры для likedCats
-  const addLikedCat = useCallback((cat: Cat) => {
-    setLikedCats((prev) =>
-      prev.some((c) => c.id === cat.id) ? prev : [...prev, cat],
-    );
-  }, []);
-  const removeLikedCat = useCallback((cat: Cat) => {
-    setLikedCats((prev) => prev.filter((c) => c.id !== cat.id));
-  }, []);
+  // === Основной каталог котов (state для динамического добавления) ===
+  const [allCats, setAllCats] = useState<Cat[]>(INITIAL_CATS);
 
-  // 🔼 Хендлеры для catsForMeeting
-  const addMeetingCat = useCallback((cat: Cat) => {
-    setCatsForMeeting((prev) =>
-      prev.some((c) => c.id === cat.id) ? prev : [...prev, cat],
-    );
-  }, []);
-  const removeMeetingCat = useCallback((cat: Cat) => {
-    setCatsForMeeting((prev) => prev.filter((c) => c.id !== cat.id));
-  }, []);
+  // === Хендлеры для списков профиля ===
+  const likedHandlers = useCatListHandlers(setLikedCats);
+  const meetingHandlers = useCatListHandlers(setCatsForMeeting);
+  const breedingHandlers = useCatListHandlers(setCatsForBreeding);
+  const userAddedHandlers = useCatListHandlers(setUserAddedCats);
 
-  // 🔼 Хендлеры для catsForBreeding
-  const addBreedingCat = useCallback((cat: Cat) => {
-    setCatsForBreeding((prev) =>
-      prev.some((c) => c.id === cat.id) ? prev : [...prev, cat],
-    );
-  }, []);
-  const removeBreedingCat = useCallback((cat: Cat) => {
-    setCatsForBreeding((prev) => prev.filter((c) => c.id !== cat.id));
-  }, []);
-
-  // 🔼 Хендлеры для userAddedCats
-  const addUserAddedCat = useCallback((cat: Cat) => {
-    setUserAddedCats((prev) =>
-      prev.some((c) => c.id === cat.id) ? prev : [...prev, cat],
-    );
-  }, []);
-  const removeUserAddedCat = useCallback((cat: Cat) => {
-    setUserAddedCats((prev) => prev.filter((c) => c.id !== cat.id));
-  }, []);
-
-  // Поиск и фильтры
+  // === Фильтрация и поиск (derived state) ===
   const displayedCats = useMemo(() => {
-    let result = INITIAL_CATS.filter((cat) => isCatMatchFilters(cat, filters));
-    if (inputValue) {
+    let result = allCats.filter((cat) => isCatMatchFilters(cat, filters));
+    
+    if (inputValue.trim()) {
       result = result.filter((cat) =>
-        cat.name.toLowerCase().startsWith(inputValue.toLowerCase()),
+        cat.name.toLowerCase().includes(inputValue.toLowerCase())
       );
     }
+    
     return result;
-  }, [filters, inputValue]);
+  }, [allCats, filters, inputValue]);
 
-  // Колбэк для InputSearch
-  const handleSearchChange = useCallback(
-    (value: string) => setInputValue(value),
-    [],
-  );
+  // === Колбэки ===
+  const handleSearchChange = useCallback((value: string) => {
+    setInputValue(value);
+  }, []);
 
-  // Хендлеры модалки
-  const handleCatClick = useCallback((cat: Cat) => setSelectedCat(cat), []);
-  const handleCloseDetail = useCallback(() => setSelectedCat(null), []);
+  const handleCatClick = useCallback((cat: Cat) => {
+    setSelectedCat(cat);
+  }, []);
 
+  const handleCloseDetail = useCallback(() => {
+    setSelectedCat(null);
+  }, []);
+
+  // === Публикация кота в общем каталоге ===
+  const handlePublishCat = useCallback((cat: Cat) => {
+    setAllCats(prev => {
+      // Защита от дубликатов по ID
+      if (prev.some(existingCat => existingCat.id === cat.id)) {
+        return prev;
+      }
+      return [...prev, cat];
+    });
+  }, []);
+
+  // === Разметка ===
   return (
     <>
       <ProfileIcon />
@@ -96,7 +84,7 @@ export default function App() {
           path="/"
           element={
             <div>
-              <div className="search-container" style={searchСontainerStyle}>
+              <div className="search-container" style={searchContainerStyle}>
                 <InputSearch callback={handleSearchChange} />
               </div>
               <div
@@ -152,29 +140,40 @@ export default function App() {
               catsForMeeting={catsForMeeting}
               catsForBreeding={catsForBreeding}
               userAddedCats={userAddedCats}
-              onRemoveLiked={removeLikedCat}
-              onRemoveMeeting={removeMeetingCat}
-              onRemoveBreeding={removeBreedingCat}
-              onRemoveUserAdded={removeUserAddedCat}
-              onCatClick={handleCatClick} // 👈 Передаём хендлер открытия модалки
+              onRemoveLiked={likedHandlers.remove}
+              onRemoveMeeting={meetingHandlers.remove}
+              onRemoveBreeding={breedingHandlers.remove}
+              onRemoveUserAdded={userAddedHandlers.remove}
+              onCatClick={handleCatClick}
+              onPublishCat={handlePublishCat}
             />
           }
         />
       </Routes>
+
       {selectedCat && (
         <CatDetailModal
           cat={selectedCat}
           onClose={handleCloseDetail}
-          // 👇 Передаём статус лайка и хендлер
+          
+          // ❤️ Лайки
           isLiked={likedCats.some((c) => c.id === selectedCat.id)}
           onToggleLike={(cat) => {
             const isLiked = likedCats.some((c) => c.id === cat.id);
             if (isLiked) {
-              removeLikedCat(cat);
+              likedHandlers.remove(cat);
             } else {
-              addLikedCat(cat);
+              likedHandlers.add(cat);
             }
           }}
+          
+          // 🤝 Встречи
+          isInMeetingList={catsForMeeting.some((c) => c.id === selectedCat.id)}
+          onAddToMeeting={meetingHandlers.add}
+          
+          // 🐱 Вязка
+          isInBreedingList={catsForBreeding.some((c) => c.id === selectedCat.id)}
+          onAddToBreeding={breedingHandlers.add}
         />
       )}
     </>

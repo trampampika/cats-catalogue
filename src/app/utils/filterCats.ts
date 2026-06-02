@@ -1,12 +1,20 @@
+// utils/filterCats.ts
+import type { Cat, ShelterFilters, RequestTypeKey, CityOption } from "../types";
+
 export const isCatMatchFilters = (cat: Cat, currentFilters: ShelterFilters): boolean => {
-  const requestTypeMap: Record<RequestTypeKey, string> = {
+  // ✅ Мапа только для валидных ключей (без "")
+  const requestTypeMap: Record<Exclude<RequestTypeKey, "">, string> = {
     breeding: "Разведение",
     meeting: "Компаньон"
   };
 
   // 1. Проверка типа запроса
-  if (currentFilters.requestType && currentFilters.requestType !== "") {
-    const expectedType = requestTypeMap[currentFilters.requestType];
+  // ✅ Пустая строка — falsy, поэтому простой проверки достаточно
+  if (currentFilters.requestType) {
+    // ✅ Сужаем тип: исключаем пустую строку для безопасного доступа к мапе
+    const key = currentFilters.requestType as Exclude<RequestTypeKey, "">;
+    const expectedType = requestTypeMap[key];
+    
     if (!expectedType || String(cat.requestType).trim() !== expectedType) return false;
   }
 
@@ -36,27 +44,16 @@ export const isCatMatchFilters = (cat: Cat, currentFilters: ShelterFilters): boo
     if (!hasSpecialNeed) return false;
   }
 
-  // 5. Фильтр по массиву needs (ИСПРАВЛЕНО: учитывает missing поле и specialNeeds)
-  if (currentFilters.needs && currentFilters.needs.length > 0) {
-    const catNeedsList = Array.isArray(cat.needs) ? cat.needs :
-                         Array.isArray(cat.specialNeeds) ? cat.specialNeeds :
-                         (cat.specialNeeds ? [String(cat.specialNeeds)] : []);
-
-    if (!catNeedsList.some(need => currentFilters.needs!.includes(need))) {
-      return false;
-    }
-  }
-
-  // 6. Проверка города
-  if (currentFilters.city && currentFilters.city !== "") {
-    const filterCityName = typeof currentFilters.city === 'object'
-      ? (currentFilters.city as any).label
+  // 5. Фильтр по городу
+  if (currentFilters.city) {
+    const filterCityName = typeof currentFilters.city === 'object' && currentFilters.city !== null
+      ? (currentFilters.city as CityOption).label
       : currentFilters.city;
 
     if (filterCityName && cat.city !== filterCityName) return false;
   }
 
-  // 7. Проверка диапазона возраста
+  // 6. Проверка диапазона возраста
   if (
     currentFilters.age &&
     Array.isArray(currentFilters.age) &&

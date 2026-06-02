@@ -1,0 +1,178 @@
+/* ShelterForm.css */
+
+/* Контейнер формы */
+.shelter-form__container {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Основная форма */
+.shelter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Группа полей формы */
+.shelter-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shelter-form__group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Select и input поля */
+.shelter-form select,
+.shelter-form input[type="text"],
+.shelter-form input[type="checkbox"] {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.shelter-form select:focus,
+.shelter-form input[type="text"]:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+.shelter-form select:disabled,
+.shelter-form input:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* Чекбокс в лейбле */
+.shelter-form__group input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Секция особых потребностей */
+.shelter-form__special-needs {
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.shelter-form__section-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.shelter-form__checkbox-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.shelter-form__checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #444;
+}
+
+.shelter-form__checkbox-item input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Сетка для цветов (замена divstyle) */
+.shelter-form__colors-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.shelter-form__colors-wrapper > label {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Кнопка отправки */
+.shelter-form__submit {
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: #1976d2;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.shelter-form__submit:hover {
+  background: #1565c0;
+}
+
+.shelter-form__submit:active {
+  transform: translateY(1px);
+}
+
+.shelter-form__submit:disabled {
+  background: #bdbdbd;
+  cursor: not-allowed;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .shelter-form {
+    padding: 16px;
+  }
+
+  .shelter-form__colors-wrapper {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+
+  .shelter-form__submit {
+    width: 100%;
+  }
+}
+
+/* Утилиты для состояния */
+.shelter-form__group--hidden {
+  display: none;
+}
+
+.shelter-form__checkbox-item--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

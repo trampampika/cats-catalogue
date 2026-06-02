@@ -1,6 +1,14 @@
-export type RequestTypeKey = 'breeding' | 'meeting';
+export type RequestTypeKey = "breeding" | "meeting";
+
+export interface CityOption {
+  label: string;
+  value?: string | number;
+  // добавьте другие поля, если нужно
+}
+
+// В ShelterFilters разрешаем пустую строку отдельно
 export interface ShelterFilters {
-  requestType?: RequestTypeKey | '';
+  requestType?: RequestTypeKey | "";  // ← здесь можно и ""
   gender?: string;
   age: [number, number];
   color?: string[];

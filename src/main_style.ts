@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-export const searchСontainerStyle: CSSProperties = {
+export const searchContainerStyle: CSSProperties = {
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
