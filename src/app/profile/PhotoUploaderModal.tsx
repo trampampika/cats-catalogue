@@ -55,7 +55,6 @@ export interface PhotoUploaderModalProps {
 }
 
 export const PhotoUploaderModal: React.FC<PhotoUploaderModalProps> = ({ 
-  value,
   onChange 
 }) => {
   const [imageData, setImageData] = useState<string | null>(null);
@@ -64,19 +63,6 @@ export const PhotoUploaderModal: React.FC<PhotoUploaderModalProps> = ({
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        setImageData(saved);
-        if (onChange && !value) {
-          onChange(createUserCat(saved));
-        }
-      }
-    } catch {
-      // localStorage может быть заблокирован
-    }
-  }, [onChange, value]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

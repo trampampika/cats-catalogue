@@ -75,6 +75,11 @@ export default function App() {
     });
   }, []);
 
+
+   // === Удаление кота из общего каталога (Отмена публикации) ===
+  const handleUnpublishCat = useCallback((cat: Cat) => {
+    setAllCats(prev => prev.filter(c => c.id !== cat.id));
+  }, []);
   // === Разметка ===
   return (
     <>
@@ -147,6 +152,7 @@ export default function App() {
               onAddUserAdded={userAddedHandlers.add}
               onCatClick={handleCatClick}
               onPublishCat={handlePublishCat}
+               onUnpublishCat={handleUnpublishCat}
             />
           }
         />

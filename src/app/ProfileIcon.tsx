@@ -22,11 +22,10 @@ export const ProfileIcon = () => {
         <button
           onClick={() => navigate("/profile")}
           style={{
-            background: "none",
+           background: "none",
             border: "none",
             cursor: "pointer",
             fontSize: "24px",
-            padding: "8px",
             borderRadius: "50%",
             transition: "background 0.2s",
             display: "flex",

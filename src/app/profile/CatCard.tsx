@@ -12,12 +12,14 @@ export interface CatCardProps {
   cat: Cat;
   onRemove: (cat: Cat) => void;
   onCatClick?: (cat: Cat) => void;
+  onUnpublishCat?: (cat: Cat) => void; // 👈 ДОБАВЛЕНО
 }
 
 export const CatCard: React.FC<CatCardProps> = ({
   cat,
   onRemove,
   onCatClick,
+  onUnpublishCat, // 👈 ДОБАВЛЕНО
 }) => {
   const handleClick = () => onCatClick?.(cat);
 
@@ -26,11 +28,19 @@ export const CatCard: React.FC<CatCardProps> = ({
     onRemove(cat);
   };
 
+  // 👇 НОВЫЙ обработчик для отмены публикации
+const handleUnpublishClick = (e: React.MouseEvent) => {
+  e.stopPropagation();
+  onUnpublishCat?.(cat);
+  onRemove(cat); // 👈 Дополнительно удаляем из "Мои коты"
+};
+
   return (
     <div
       className={`cat-card ${onCatClick ? 'cat-card--clickable' : ''}`}
       onClick={handleClick}
     >
+      {/* Кнопка удаления из списка "Мои коты" */}
       <button
         className="cat-card__remove"
         onClick={handleRemoveClick}
@@ -40,6 +50,19 @@ export const CatCard: React.FC<CatCardProps> = ({
       >
         ×
       </button>
+
+      {/* 👇 НОВАЯ кнопка: снять с публикации (показывается только если есть onUnpublishCat) */}
+      {onUnpublishCat && (
+        <button
+          className="cat-card__unpublish"
+          onClick={handleUnpublishClick}
+          title="Снять с публикации"
+          aria-label={`Снять с публикации ${cat.name}`}
+          type="button"
+        >
+          🚫
+        </button>
+      )}
 
       <img src={cat.img} alt={cat.name} className="cat-card__image" loading="lazy" />
 
