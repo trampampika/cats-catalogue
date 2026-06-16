@@ -1,5 +1,5 @@
 // App.tsx
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import { ShelterForm } from "../components/shelterForm/shelter-form.tsx";
 import { CatCell } from "../components/catCell/CatCell.tsx";
@@ -15,6 +15,8 @@ import { ProfileIcon } from "./ProfileIcon.tsx";
 import type { ShelterFilters, Cat } from "./types.ts";
 import { useCatListHandlers } from "./utils/useCatListHandlers.ts";
 
+import { getFromStorage } from "./utils/useCatListHandlers.ts";
+
 export default function App() {
   // === Фильтры и поиск ===
   const [filters, setFilters] = useState<ShelterFilters>(INITIAL_FILTERS);
@@ -27,10 +29,18 @@ export default function App() {
   const [likedCats, setLikedCats] = useState<Cat[]>([]);
   const [catsForMeeting, setCatsForMeeting] = useState<Cat[]>([]);
   const [catsForBreeding, setCatsForBreeding] = useState<Cat[]>([]);
-  const [userAddedCats, setUserAddedCats] = useState<Cat[]>([]);
+  const [userAddedCats, setUserAddedCats] = useState<Cat[]>(() =>
+    getFromStorage<Cat[]>("usersCats", []),
+  );
 
-  // === Основной каталог котов (state для динамического добавления) ===
-  const [allCats, setAllCats] = useState<Cat[]>(INITIAL_CATS);
+  useEffect(() => {
+    localStorage.setItem("usersCats", JSON.stringify(userAddedCats));
+  }, [userAddedCats]);
+
+  const [allCats, setAllCats] = useState<Cat[]>(() => [
+    ...getFromStorage<Cat[]>("usersCats", []),
+    ...INITIAL_CATS,
+  ]);
 
   // === Хендлеры для списков профиля ===
   const likedHandlers = useCatListHandlers(setLikedCats);
@@ -41,13 +51,13 @@ export default function App() {
   // === Фильтрация и поиск (derived state) ===
   const displayedCats = useMemo(() => {
     let result = allCats.filter((cat) => isCatMatchFilters(cat, filters));
-    
+
     if (inputValue.trim()) {
       result = result.filter((cat) =>
-        cat.name.toLowerCase().includes(inputValue.toLowerCase())
+        cat.name.toLowerCase().includes(inputValue.toLowerCase()),
       );
     }
-    
+
     return result;
   }, [allCats, filters, inputValue]);
 
@@ -66,19 +76,18 @@ export default function App() {
 
   // === Публикация кота в общем каталоге ===
   const handlePublishCat = useCallback((cat: Cat) => {
-    setAllCats(prev => {
+    setAllCats((prev) => {
       // Защита от дубликатов по ID
-      if (prev.some(existingCat => existingCat.id === cat.id)) {
+      if (prev.some((existingCat) => existingCat.id === cat.id)) {
         return prev;
       }
-      return [...prev, cat];
+      return [ cat,...prev];
     });
   }, []);
 
-
-   // === Удаление кота из общего каталога (Отмена публикации) ===
+  // === Удаление кота из общего каталога (Отмена публикации) ===
   const handleUnpublishCat = useCallback((cat: Cat) => {
-    setAllCats(prev => prev.filter(c => c.id !== cat.id));
+    setAllCats((prev) => prev.filter((c) => c.id !== cat.id));
   }, []);
   // === Разметка ===
   return (
@@ -152,7 +161,7 @@ export default function App() {
               onAddUserAdded={userAddedHandlers.add}
               onCatClick={handleCatClick}
               onPublishCat={handlePublishCat}
-               onUnpublishCat={handleUnpublishCat}
+              onUnpublishCat={handleUnpublishCat}
             />
           }
         />
@@ -162,7 +171,6 @@ export default function App() {
         <CatDetailModal
           cat={selectedCat}
           onClose={handleCloseDetail}
-          
           // ❤️ Лайки
           isLiked={likedCats.some((c) => c.id === selectedCat.id)}
           onToggleLike={(cat) => {
@@ -173,13 +181,13 @@ export default function App() {
               likedHandlers.add(cat);
             }
           }}
-          
           // 🤝 Встречи
           isInMeetingList={catsForMeeting.some((c) => c.id === selectedCat.id)}
           onAddToMeeting={meetingHandlers.add}
-          
           // 🐱 Вязка
-          isInBreedingList={catsForBreeding.some((c) => c.id === selectedCat.id)}
+          isInBreedingList={catsForBreeding.some(
+            (c) => c.id === selectedCat.id,
+          )}
           onAddToBreeding={breedingHandlers.add}
         />
       )}

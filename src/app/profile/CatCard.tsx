@@ -41,15 +41,6 @@ const handleUnpublishClick = (e: React.MouseEvent) => {
       onClick={handleClick}
     >
       {/* Кнопка удаления из списка "Мои коты" */}
-      <button
-        className="cat-card__remove"
-        onClick={handleRemoveClick}
-        title="Удалить из списка"
-        aria-label={`Удалить ${cat.name}`}
-        type="button"
-      >
-        ×
-      </button>
 
       {/* 👇 НОВАЯ кнопка: снять с публикации (показывается только если есть onUnpublishCat) */}
       {onUnpublishCat && (
