@@ -10,15 +10,27 @@ import { useCatContext } from "../../app/context/CatContext.tsx";
 import { INITIAL_FILTERS } from "../../app/consts/filters.ts";
 import type { ShelterFilters } from "../../app/types";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { shelterSchema } from "./shelterSchema";
+
+
 import "./ShelterForm.css";
 
 export const ShelterForm = () => {
   const { setFilters } = useCatContext();
   
-  const { control, register, handleSubmit, setValue } = useForm<ShelterFilters>({
-    defaultValues: INITIAL_FILTERS,
-    mode: "onBlur",
-  });
+const { 
+  control, 
+  register, 
+  handleSubmit, 
+  setValue,
+  formState: { errors } // ← добавляем
+} = useForm<ShelterFilters>({
+  defaultValues: INITIAL_FILTERS,
+  resolver: zodResolver(shelterSchema),
+  mode: "onBlur",
+});
+
 
   const [requestType, specialNeedsAccepted, needs, colors] = useWatch({
     control,
@@ -45,9 +57,11 @@ export const ShelterForm = () => {
 
   const isLeukosisSelected = needs?.includes("Вирус лейкоза");
 
-  const onSubmit = (data: ShelterFilters) => {
-    setFilters(data);
-  };
+ const onSubmit = (data: ShelterFilters) => {
+  console.log("Form submitted:", data);
+  console.log("Gender value:", JSON.stringify(data.gender)); // ← проверяем тип
+  setFilters(data);
+};
 
   const isFormDisabled = requestType === undefined || requestType === "";
 
@@ -56,14 +70,19 @@ export const ShelterForm = () => {
       <form className="shelter-form" onSubmit={handleSubmit(onSubmit)}>
         
         {/* Тип обращения */}
-        <div className="shelter-form__group">
-          <label htmlFor="requestType">Тип обращения</label>
-          <select id="requestType" {...register("requestType")}>
-            <option value="">Выберите...</option>
-            <option value="breeding">Запросить вязку</option>
-            <option value="meeting">Назначить встречу</option>
-          </select>
-        </div>
+     <div className="shelter-form__group">
+  <label htmlFor="requestType">Тип обращения</label>
+  <select id="requestType" {...register("requestType")}>
+    <option value="">Выберите...</option>
+    <option value="breeding">Запросить вязку</option>
+    <option value="meeting">Назначить встречу</option>
+  </select>
+  {errors.requestType && (
+    <span className="shelter-form__error">
+      {errors.requestType.message}
+    </span>
+  )}
+</div>
 
         {/* Пол */}
         <div className="shelter-form__group">

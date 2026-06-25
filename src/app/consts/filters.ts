@@ -1,7 +1,7 @@
 import type { ShelterFilters } from "../types.ts";
 
 export const INITIAL_FILTERS: ShelterFilters = {
-  requestType: undefined,
+  requestType: "",
   age: [0, 40],
   gender: "",
   color: [],
