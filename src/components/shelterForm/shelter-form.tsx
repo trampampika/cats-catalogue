@@ -1,4 +1,3 @@
-// ShelterForm.tsx
 import { useEffect } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { citiesRussia } from "./consts/citiesRussia.ts";
@@ -7,16 +6,17 @@ import { SpecialNeedsList } from "./SpecialNeedsList.tsx";
 import { AutocompleteInput } from "./AutocompleteInput";
 import { AgeRange } from './ageRange.tsx';
 import { options, specialNeedsOptions, catColorsList } from "./consts/consts.ts";
-import type { ShelterFormProps, ShelterFilters } from "../../app/types";
+import { useCatContext } from "../../app/context/CatContext.tsx";
+import { INITIAL_FILTERS } from "../../app/consts/filters.ts";
+import type { ShelterFilters } from "../../app/types";
 
-import "./ShelterForm.css"; // 👈 Подключаем новый файл стилей
+import "./ShelterForm.css";
 
-export const ShelterForm = ({
-  initialFilters,
-  onFilterChange,
-}: ShelterFormProps) => {
+export const ShelterForm = () => {
+  const { setFilters } = useCatContext();
+  
   const { control, register, handleSubmit, setValue } = useForm<ShelterFilters>({
-    defaultValues: initialFilters,
+    defaultValues: INITIAL_FILTERS,
     mode: "onBlur",
   });
 
@@ -46,7 +46,7 @@ export const ShelterForm = ({
   const isLeukosisSelected = needs?.includes("Вирус лейкоза");
 
   const onSubmit = (data: ShelterFilters) => {
-    onFilterChange?.(data);
+    setFilters(data);
   };
 
   const isFormDisabled = requestType === undefined || requestType === "";

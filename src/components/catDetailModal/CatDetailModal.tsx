@@ -1,41 +1,38 @@
-// CatDetailModal.tsx
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import type { Cat } from "../types";
+import { useCatContext } from "../../app/context/CatContext.tsx";
 
-interface CatDetailModalProps {
-  cat: Cat;
-  onClose: () => void;
-  isLiked?: boolean;
-  onToggleLike?: (cat: Cat) => void;
-  
-  // 👇 Пропсы для кнопок действия
-  isInMeetingList?: boolean;
-  isInBreedingList?: boolean;
-  onAddToMeeting?: (cat: Cat) => void;
-  onAddToBreeding?: (cat: Cat) => void;
-}
+export function CatDetailModal() {
+  const {
+    selectedCat,
+    likedCats,
+    catsForMeeting,
+    catsForBreeding,
+    handleCloseDetail,
+    handleToggleLike,
+    meetingHandlers,
+    breedingHandlers,
+  } = useCatContext();
 
-export function CatDetailModal({ 
-  cat, 
-  onClose, 
-  isLiked = false, 
-  onToggleLike,
-  isInMeetingList = false,
-  isInBreedingList = false,
-  onAddToMeeting,
-  onAddToBreeding,
-}: CatDetailModalProps) {
-  
+  // Модалка сама проверяет, нужен ли ей рендеринг
+  if (!selectedCat) return null;
+
+  const cat = selectedCat;
+
   // Обработчик закрытия по Escape
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && handleCloseDetail();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [handleCloseDetail]);
 
   // SSR-защита
   if (typeof window === "undefined") return null;
+
+  // Вычисляем состояния прямо здесь
+  const isLiked = likedCats.some((c) => c.id === cat.id);
+  const isInMeetingList = catsForMeeting.some((c) => c.id === cat.id);
+  const isInBreedingList = catsForBreeding.some((c) => c.id === cat.id);
 
   // 🔧 Безопасное извлечение requestType (строка или массив)
   const rawRequestType = Array.isArray(cat.requestType)
@@ -93,7 +90,7 @@ export function CatDetailModal({
         display: "flex", alignItems: "center", justifyContent: "center",
         zIndex: 1000, padding: 20,
       }}
-      onClick={onClose}
+      onClick={handleCloseDetail}
     >
       <div
         style={{
@@ -105,7 +102,7 @@ export function CatDetailModal({
       >
         {/* 🔴 Кнопка закрытия (крестик) */}
         <button
-          onClick={onClose}
+          onClick={handleCloseDetail}
           style={{
             position: "absolute", top: 8, right: 12, background: "none",
             border: "none", fontSize: 24, cursor: "pointer", color: "#666", zIndex: 1,
@@ -118,23 +115,21 @@ export function CatDetailModal({
         </button>
 
         {/* ❤️ Кнопка лайка */}
-        {onToggleLike && (
-          <button
-            onClick={(e) => { e.stopPropagation(); onToggleLike(cat); }}
-            style={likeButtonStyle}
-            title={isLiked ? "Убрать из избранного" : "Добавить в избранное"}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = isLiked ? "#c62828" : "#f44336";
-              e.currentTarget.style.transform = "scale(1.1)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "#e0e0e0";
-              e.currentTarget.style.transform = "scale(1)";
-            }}
-          >
-            {isLiked ? "❤️" : "🤍"}
-          </button>
-        )}
+        <button
+          onClick={(e) => { e.stopPropagation(); handleToggleLike(cat); }}
+          style={likeButtonStyle}
+          title={isLiked ? "Убрать из избранного" : "Добавить в избранное"}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.borderColor = isLiked ? "#c62828" : "#f44336";
+            e.currentTarget.style.transform = "scale(1.1)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = "#e0e0e0";
+            e.currentTarget.style.transform = "scale(1)";
+          }}
+        >
+          {isLiked ? "❤️" : "🤍"}
+        </button>
 
         {/* 🖼 Изображение кота */}
         <img
@@ -180,9 +175,9 @@ export function CatDetailModal({
           <div style={{ 
             display: "flex", gap: 12, marginBottom: 16, flexWrap: "wrap" as const 
           }}>
-            {showMeetingButton && onAddToMeeting && (
+            {showMeetingButton && (
               <button
-                onClick={(e) => { e.stopPropagation(); onAddToMeeting(cat); }}
+                onClick={(e) => { e.stopPropagation(); meetingHandlers.add(cat); }}
                 style={actionButtonStyle(true, isInMeetingList)}
                 disabled={isInMeetingList}
                 onMouseEnter={(e) => {
@@ -200,9 +195,9 @@ export function CatDetailModal({
               </button>
             )}
             
-            {showBreedingButton && onAddToBreeding && (
+            {showBreedingButton && (
               <button
-                onClick={(e) => { e.stopPropagation(); onAddToBreeding(cat); }}
+                onClick={(e) => { e.stopPropagation(); breedingHandlers.add(cat); }}
                 style={actionButtonStyle(true, isInBreedingList)}
                 disabled={isInBreedingList}
                 onMouseEnter={(e) => {
@@ -224,7 +219,7 @@ export function CatDetailModal({
 
         {/* 🔘 Кнопка закрытия внизу */}
         <button
-          onClick={onClose}
+          onClick={handleCloseDetail}
           style={{
             width: "100%", padding: 12, background: "#4f46e5", color: "#fff",
             border: "none", borderRadius: 8, cursor: "pointer", fontWeight: 600,

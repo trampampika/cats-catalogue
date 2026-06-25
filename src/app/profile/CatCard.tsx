@@ -12,14 +12,14 @@ export interface CatCardProps {
   cat: Cat;
   onRemove: (cat: Cat) => void;
   onCatClick?: (cat: Cat) => void;
-  onUnpublishCat?: (cat: Cat) => void; // 👈 ДОБАВЛЕНО
+  onUnpublishCat?: (cat: Cat) => void;
 }
 
 export const CatCard: React.FC<CatCardProps> = ({
   cat,
   onRemove,
   onCatClick,
-  onUnpublishCat, // 👈 ДОБАВЛЕНО
+  onUnpublishCat,
 }) => {
   const handleClick = () => onCatClick?.(cat);
 
@@ -28,11 +28,11 @@ export const CatCard: React.FC<CatCardProps> = ({
     onRemove(cat);
   };
 
-  // 👇 НОВЫЙ обработчик для отмены публикации
+  
 const handleUnpublishClick = (e: React.MouseEvent) => {
   e.stopPropagation();
   onUnpublishCat?.(cat);
-  onRemove(cat); // 👈 Дополнительно удаляем из "Мои коты"
+  onRemove(cat); 
 };
 
   return (
@@ -40,9 +40,6 @@ const handleUnpublishClick = (e: React.MouseEvent) => {
       className={`cat-card ${onCatClick ? 'cat-card--clickable' : ''}`}
       onClick={handleClick}
     >
-      {/* Кнопка удаления из списка "Мои коты" */}
-
-      {/* 👇 НОВАЯ кнопка: снять с публикации (показывается только если есть onUnpublishCat) */}
       {onUnpublishCat && (
         <button
           className="cat-card__unpublish"

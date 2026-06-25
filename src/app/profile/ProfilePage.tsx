@@ -1,46 +1,32 @@
-// src/app/profile/ProfilePage.tsx
 import { useNavigate } from "react-router-dom";
-import type { Cat } from "../types";
 import { CatSection } from "./CatSection";
 import { MyCatSection } from "./MyCatSection";
+import { useCatContext } from "../context/CatContext.tsx";
 import "./ProfilePage.css";
 
-export interface ProfilePageProps {
-  likedCats: Cat[];
-  catsForMeeting: Cat[];
-  catsForBreeding: Cat[];
-  userAddedCats: Cat[];
-  onRemoveLiked: (cat: Cat) => void;
-  onRemoveMeeting: (cat: Cat) => void;
-  onRemoveBreeding: (cat: Cat) => void;
-  onRemoveUserAdded: (cat: Cat) => void;
-  onAddUserAdded: (cat: Cat) => void;
-  onCatClick?: (cat: Cat) => void;
-  onPublishCat?: (cat: Cat) => void;
-  onUnpublishCat?: (cat: Cat) => void;
-}
-
-export const ProfilePage: React.FC<ProfilePageProps> = ({
-  likedCats,
-  catsForMeeting,
-  catsForBreeding,
-  userAddedCats,
-  onRemoveLiked,
-  onRemoveMeeting,
-  onRemoveBreeding,
-  onRemoveUserAdded,
-  onAddUserAdded,
-  onCatClick,
-  onPublishCat,
-  onUnpublishCat,
-}) => {
+export const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
+  
+  // Забираем всё из контекста
+  const {
+    likedCats,
+    catsForMeeting,
+    catsForBreeding,
+    userAddedCats,
+    likedHandlers,
+    meetingHandlers,
+    breedingHandlers,
+    userAddedHandlers,
+    handleCatClick,
+    handlePublishCat,
+    handleUnpublishCat,
+  } = useCatContext();
 
   // 👇 Данные пользователя (в будущем можно получать из контекста/пропсов)
   const firstName = "Иван";
   const lastName = "Иванов";
   const role = "Владелец котов";
-  const avatarUrl = "https://i.pravatar.cc/150?img=11"; // Пример ссылки
+  const avatarUrl = "https://i.pravatar.cc/150?img=11";
   const defaultAvatar = "https://via.placeholder.com/150?text=👤";
 
   const profileSectionHeaderStyle = {
@@ -122,47 +108,45 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
             </div>
           </div>
         </div>
-        {/* ⬆️ ВОТ ЭТОТ </div> БЫЛ ПРОПУЩЕН В ВАШЕМ КОДЕ ⬆️ */}
 
         {/* Правый блок (профиль) */}
         <div className="profile-page">
-
           <CatSection
             title="Избранные коты"
             icon="❤️"
             cats={likedCats}
-            onRemove={onRemoveLiked}
-            onCatClick={onCatClick}
+            onRemove={likedHandlers.remove}
+            onCatClick={handleCatClick}
           />
           <CatSection
             title="Коты для встречи"
             icon="🤝"
             cats={catsForMeeting}
-            onRemove={onRemoveMeeting}
-            onCatClick={onCatClick}
+            onRemove={meetingHandlers.remove}
+            onCatClick={handleCatClick}
           />
           <CatSection
             title="Коты для разведения"
             icon="🐱"
             cats={catsForBreeding}
-            onRemove={onRemoveBreeding}
-            onCatClick={onCatClick}
+            onRemove={breedingHandlers.remove}
+            onCatClick={handleCatClick}
           />
           <div>
             <MyCatSection
               title="Мои коты"
               icon="📝"
               cats={userAddedCats}
-              onRemove={onRemoveUserAdded}
-              onCatClick={onCatClick}
+              onRemove={userAddedHandlers.remove}
+              onCatClick={handleCatClick}
               style={profileSectionHeaderStyle}
-              onPublishCat={onPublishCat}
-              onAddUserAdded={onAddUserAdded}
-              onUnpublishCat={onUnpublishCat}
+              onPublishCat={handlePublishCat}
+              onAddUserAdded={userAddedHandlers.add}
+              onUnpublishCat={handleUnpublishCat}
             />
           </div>
         </div>
-      </div>{" "}
+      </div>
     </div>
   );
 };

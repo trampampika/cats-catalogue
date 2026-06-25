@@ -89,6 +89,7 @@ body::after {
 /* index.css или App.css */
 .cells-grid-wrapper {
   display: flex;
+  padding: 16px 24px;
 }
 
 

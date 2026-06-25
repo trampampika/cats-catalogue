@@ -1,30 +1,28 @@
-import { inputStyle } from "../main_style.ts";
-import { useState, useEffect } from "react";
+import { inputStyle, searchContainerStyle } from "../main_style.ts";
 
-type InputSearchProps = {
-  callback: (value: string) => void;
-};
+interface InputSearchProps {
+  value: string;
+  onChange: (value: string) => void;
+}
 
-export const InputSearch = ({ callback }: InputSearchProps) => {
-  const [inputValue, setInputValue] = useState("");
+export const InputSearch = ({ value, onChange }: InputSearchProps) => {
+
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const filtered = e.target.value.replace(/[^a-zA-Zа-яёА-ЯЁ0-9]/g, "");
-    setInputValue(filtered);
+    const filtered = e.target.value.replace(/[^a-zA-Zа-яА-ЯёЁ0-9]/g, "");
+    onChange(filtered);
   };
 
-  useEffect(() => {
-    callback(inputValue);
-  }, [inputValue, callback]);
-
   return (
-    <input
-      name="cat-search"
-      type="text"
-      style={inputStyle}
-      onChange={handleChange}
-      value={inputValue}
-      placeholder="Поиск по имени..."
-    />
+    <div className="search-container" style={searchContainerStyle}>
+      <input
+        name="cat-search"
+        type="text"
+        style={inputStyle}
+        onChange={handleChange}
+        value={value}
+        placeholder="Поиск по имени..."
+      />
+    </div>
   );
 };
