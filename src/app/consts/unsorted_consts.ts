@@ -42,7 +42,6 @@ export const specialNeedsList = [
   "Вирус лейкоза",
 ];
 
-// Маппинг ключевых слов в именах файлов для определения цвета
 export const colorToKeywords = {
   "Чёрно-белый": ["blakandwhite", "blackandwhite"],
   Трёхцветный: ["threecolor", "calico"],

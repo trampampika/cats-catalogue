@@ -1,23 +1,11 @@
 import { Controller, useForm } from "react-hook-form";
 import { PhotoUploaderModal } from "./PhotoUploaderModal";
-import type { Cat } from "../types";
-
-interface NewCatAddFormProps {
-  onPublishCat?: (cat: Cat) => void;
-  onAddUserAdded?: (cat: Cat) => void;
-  onSubmitSuccess?: () => void; // 👈 НОВЫЙ колбэк для закрытия модалки
-}
-
-interface CatFormData {
-  photos: Cat | string | null;
-  name: string;
-  age: number;
-  city: string;
-  color: string;
-  gender: string;
-  requestType: string;
-  specialNeeds: string;
-}
+import type { NewCatAddFormProps, CatFormData } from "../types";
+import {  names,  requestTypesOptions,  genders,  cities,
+  specialNeedsList,  colorToKeywords,
+} from "../consts/unsorted_consts";
+import {  defaultCatFormValues,  createNewCat,  extractImageFromPhotos,} from "./helpers.ts";
+import "./NewCatAddForm.css";
 
 export const NewCatAddForm = ({
   onPublishCat,
@@ -27,54 +15,26 @@ export const NewCatAddForm = ({
   const { control, handleSubmit, register, reset } = useForm<CatFormData>({
     defaultValues: {
       photos: null,
-      name: "",
-      age: 1,
-      city: "",
-      color: "",
-      gender: "",
-      requestType: "Компаньон",
-      specialNeeds: "",
+      ...defaultCatFormValues,
     },
   });
 
   const onSubmit = (data: CatFormData) => {
-    console.log("Форма отправлена, данные:", data);
 
-    let imgData: string | null = null;
-
-    if (data.photos) {
-      if (typeof data.photos === "string") {
-        imgData = data.photos;
-      } else if (typeof data.photos === "object" && "img" in data.photos) {
-        imgData = data.photos.img as string;
-      }
-    }
+    const imgData = extractImageFromPhotos(data.photos);
 
     if (!imgData) {
       console.log("Фото не выбрано");
       return;
     }
 
-    const newCat: Cat = {
-      id: `user-${Date.now()}-${Math.random().toString(36).substring(2, 8)}`,
-      img: imgData,
-      name: data.name || "Без имени",
-      age: data.age,
-      city: data.city || "Не указан",
-      color: data.color || "Не указан",
-      gender: data.gender || "Не указан",
-      requestType: data.requestType,
-      specialNeeds: data.specialNeeds || "Нет",
-    };
-
-    console.log("Создан новый кот:", newCat);
+    const newCat = createNewCat(data, imgData);
 
     if (onPublishCat) onPublishCat(newCat);
     if (onAddUserAdded) onAddUserAdded(newCat);
 
     reset();
 
-    // 👇 Закрываем модалку после успешного сабмита
     if (onSubmitSuccess) onSubmitSuccess();
   };
 
@@ -88,203 +48,127 @@ export const NewCatAddForm = ({
         )}
       />
 
-      <div style={{ marginTop: "16px" }}>
-        <label
-          style={{
-            display: "block",
-            marginBottom: "4px",
-            fontSize: "14px",
-            fontWeight: 500,
-          }}
-        >
+      {/* Имя кота */}
+      <div className="form-field form-field--mt-lg">
+        <label className="form-label" htmlFor="name">
           Имя кота
         </label>
         <input
+          id="name"
+          className="form-input"
+          list="names-list"
           {...register("name")}
           placeholder="Введите имя кота"
-          style={{
-            padding: "8px",
-            width: "100%",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-          }}
         />
+        <datalist id="names-list">
+          {names.map((name) => (
+            <option key={name} value={name} />
+          ))}
+        </datalist>
       </div>
 
-      <div style={{ marginTop: "12px" }}>
-        <label
-          style={{
-            display: "block",
-            marginBottom: "4px",
-            fontSize: "14px",
-            fontWeight: 500,
-          }}
-        >
+      {/* Возраст */}
+      <div className="form-field form-field--mt">
+        <label className="form-label" htmlFor="age">
           Возраст
         </label>
         <input
+          id="age"
+          className="form-input"
           type="number"
           {...register("age", { valueAsNumber: true })}
           min="0"
           max="30"
-          style={{
-            padding: "8px",
-            width: "100%",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-          }}
         />
       </div>
 
-      <div style={{ marginTop: "12px" }}>
-        <label
-          style={{
-            display: "block",
-            marginBottom: "4px",
-            fontSize: "14px",
-            fontWeight: 500,
-          }}
-        >
+      {/* Город */}
+      <div className="form-field form-field--mt">
+        <label className="form-label" htmlFor="city">
           Город
         </label>
         <input
+          id="city"
+          className="form-input"
+          list="cities-list"
           {...register("city")}
           placeholder="Введите город"
-          style={{
-            padding: "8px",
-            width: "100%",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-          }}
         />
+        <datalist id="cities-list">
+          {cities.map((city) => (
+            <option key={city} value={city} />
+          ))}
+        </datalist>
       </div>
 
-      <div style={{ marginTop: "12px" }}>
-        <label
-          style={{
-            display: "block",
-            marginBottom: "4px",
-            fontSize: "14px",
-            fontWeight: 500,
-          }}
-        >
+      {/* Окрас */}
+      <div className="form-field form-field--mt">
+        <label className="form-label" htmlFor="color">
           Окрас
         </label>
-        <select
-          {...register("color")}
-          style={{
-            padding: "8px",
-            width: "100%",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-          }}
-        >
+        <select id="color" className="form-select" {...register("color")}>
           <option value="">Выберите окрас</option>
-          <option value="Чёрно-белый">Чёрно-белый</option>
-          <option value="Рыжий">Рыжий</option>
-          <option value="Серый">Серый</option>
-          <option value="Чёрный">Чёрный</option>
-          <option value="Белый">Белый</option>
-          <option value="Трёхцветный">Трёхцветный</option>
+          {Object.keys(colorToKeywords).map((color) => (
+            <option key={color} value={color}>
+              {color}
+            </option>
+          ))}
         </select>
       </div>
 
-      <div style={{ marginTop: "12px" }}>
-        <label
-          style={{
-            display: "block",
-            marginBottom: "4px",
-            fontSize: "14px",
-            fontWeight: 500,
-          }}
-        >
+      {/* Пол */}
+      <div className="form-field form-field--mt">
+        <label className="form-label" htmlFor="gender">
           Пол
         </label>
-        <select
-          {...register("gender")}
-          style={{
-            padding: "8px",
-            width: "100%",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-          }}
-        >
+        <select id="gender" className="form-select" {...register("gender")}>
           <option value="">Выберите пол</option>
-          <option value="Мужской">Мужской</option>
-          <option value="Женский">Женский</option>
+          {genders.map((gender) => (
+            <option key={gender} value={gender}>
+              {gender}
+            </option>
+          ))}
         </select>
       </div>
 
-      <div style={{ marginTop: "12px" }}>
-        <label
-          style={{
-            display: "block",
-            marginBottom: "4px",
-            fontSize: "14px",
-            fontWeight: 500,
-          }}
-        >
+      {/* Тип запроса */}
+      <div className="form-field form-field--mt">
+        <label className="form-label" htmlFor="requestType">
           Тип запроса
         </label>
         <select
+          id="requestType"
+          className="form-select"
           {...register("requestType")}
-          style={{
-            padding: "8px",
-            width: "100%",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-          }}
         >
-          <option value="Компаньон">Компаньон</option>
-          <option value="Племенной">Племенной</option>
+          {requestTypesOptions.map((type) => (
+            <option key={type} value={type}>
+              {type}
+            </option>
+          ))}
         </select>
       </div>
 
-      <div style={{ marginTop: "12px" }}>
-        <label
-          style={{
-            display: "block",
-            marginBottom: "4px",
-            fontSize: "14px",
-            fontWeight: 500,
-          }}
-        >
+      {/* Особые потребности */}
+      <div className="form-field form-field--mt">
+        <label className="form-label" htmlFor="specialNeeds">
           Особые потребности
         </label>
         <select
+          id="specialNeeds"
+          className="form-select"
           {...register("specialNeeds")}
-          style={{
-            padding: "8px",
-            width: "100%",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-          }}
         >
           <option value="">Нет</option>
-          <option value="Специальная диета">Специальная диета</option>
-          <option value="Требуется лекарство">Требуется лекарство</option>
-          <option value="Ограниченная подвижность">
-            Ограниченная подвижность
-          </option>
-          <option value="Вирус лейкоза">Вирус лейкоза</option>
+          {specialNeedsList.map((need) => (
+            <option key={need} value={need}>
+              {need}
+            </option>
+          ))}
         </select>
       </div>
 
-      <button
-        type="submit"
-        style={{
-          marginTop: "16px",
-          padding: "10px 16px",
-          cursor: "pointer",
-          background: "#3b82f6",
-          color: "white",
-          border: "none",
-          borderRadius: "6px",
-          width: "100%",
-          fontSize: "14px",
-          fontWeight: 500,
-        }}
-      >
+      <button type="submit" className="form-submit-btn">
         Опубликовать кота
       </button>
     </form>

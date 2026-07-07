@@ -1,0 +1,234 @@
+
+// ====== src\app\CatList.tsx ======
+interface CatListProps {
+  searchQuery: string;
+}
+
+// ====== src\app\context\CatContext.tsx ======
+interface CatContextValue {
+
+  filters: ShelterFilters;
+  selectedCat: Cat | null;
+  likedCats: Cat[];
+  catsForMeeting: Cat[];
+  catsForBreeding: Cat[];
+  userAddedCats: Cat[];
+  allCats: Cat[];
+
+
+  likedHandlers: ReturnType<typeof useCatListHandlers>;
+  meetingHandlers: ReturnType<typeof useCatListHandlers>;
+  breedingHandlers: ReturnType<typeof useCatListHandlers>;
+  userAddedHandlers: ReturnType<typeof useCatListHandlers>;
+
+
+  setFilters: (filters: ShelterFilters) => void;
+  handleCatClick: (cat: Cat) => void;
+  handleCloseDetail: () => void;
+  handlePublishCat: (cat: Cat) => void;
+  handleUnpublishCat: (cat: Cat) => void;
+  handleToggleLike: (cat: Cat) => void;
+}
+
+// ====== src\app\inputSearch.tsx ======
+interface InputSearchProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+// ====== src\app\profile\CatCard.tsx ======
+export interface CatCardProps {
+  cat: Cat;
+  onRemove: (cat: Cat) => void;
+  onCatClick?: (cat: Cat) => void;
+  onUnpublishCat?: (cat: Cat) => void;
+}
+
+// ====== src\app\profile\CatSection.tsx ======
+export interface CatSectionProps {
+  title: string;
+  icon: string;
+  cats: Cat[];
+  onRemove: (cat: Cat) => void;
+  onCatClick?: (cat: Cat) => void;
+}
+
+// ====== src\app\profile\MyCatSection.tsx ======
+export interface MyCatSectionProps {
+  title: string;
+  icon: string;
+  cats: Cat[];
+  onRemove: (cat: Cat) => void;
+  onCatClick?: (cat: Cat) => void;
+  onPublishCat?: (cat: Cat) => void;
+  onUnpublishCat?: (cat: Cat) => void;
+  onAddUserAdded?: (cat: Cat) => void;
+}
+
+// ====== src\app\profile\PhotoUploaderModal.tsx ======
+export interface PhotoUploaderModalProps {
+  value?: Cat | string | null;
+  onChange?: (value: Cat | string | null) => void;
+}
+
+// ====== src\app\types.ts ======
+export type RequestTypeKey = "breeding" | "meeting";
+
+// ====== src\app\types.ts ======
+export interface CityOption {
+  label: string;
+  value?: string | number;
+}
+
+// ====== src\app\types.ts ======
+export type ShelterFilters = {
+  requestType: RequestTypeKey;
+  age: [number, number];
+  destination: string;
+  gender?: string;
+  city?: string;
+  color?: string[];
+  specialNeeds?: boolean;
+  needs?: string[];
+};
+
+// ====== src\app\types.ts ======
+export interface Cat {
+  id: string;
+  img: string;
+  name: string;
+  age: number;
+  requestType: string;
+  gender: string;
+  city: string;
+  specialNeeds: boolean;
+  color: string;
+  needs?: string[];
+}
+
+// ====== src\app\types.ts ======
+export interface NewCatAddFormProps {
+  onPublishCat?: (cat: Cat) => void;
+  onAddUserAdded?: (cat: Cat) => void;
+  onSubmitSuccess?: () => void;
+}
+
+// ====== src\app\types.ts ======
+export interface CatFormData {
+  photos: Cat | string | null;
+  name: string;
+  age: number;
+  city: string;
+  color: string;
+  gender: string;
+  requestType: string;
+  specialNeeds: string;
+}
+
+// ====== src\app\utils\useCatListHandlers.ts ======
+export type CatListHandlers = {
+  add: (cat: Cat) => void;
+  remove: (cat: Cat) => void;
+};
+
+// ====== src\components\catCell\CatCell.tsx ======
+interface CatCellProps {
+  cat: Cat;
+}
+
+// ====== src\components\shelterForm\ageRange.tsx ======
+interface AgeRangeProps {
+  value?: [number, number];
+  onChange?: (value: [number, number]) => void;
+  onBlur?: () => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  disabled?: boolean;
+}
+
+// ====== src\components\shelterForm\autoCompleateTypes.ts ======
+export interface AutocompleteInputProps {
+  value?: string;
+  onChange: (value: string) => void;
+  options: string[];
+  isDisabled?: boolean;
+}
+
+// ====== src\components\shelterForm\ColorList.tsx ======
+interface ColorCheckboxProps {
+  colorName: string;
+  checked: boolean | undefined;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  disabled?: boolean;
+}
+
+// ====== src\components\shelterForm\ColorList.tsx ======
+interface ColorListProps {
+  catColorsList: string[];
+  colors?: string[];
+  onToggle: (nextColors: string[]) => void;
+  disabled?: boolean;
+}
+
+// ====== src\components\shelterForm\fields\AgeField.tsx ======
+interface AgeFieldProps {
+  control: Control<ShelterFormValues>;
+  disabled: boolean;
+}
+
+// ====== src\components\shelterForm\fields\CityField.tsx ======
+interface CityFieldProps {
+  control: Control<ShelterFormValues>;
+  disabled: boolean;
+}
+
+// ====== src\components\shelterForm\fields\ColorField.tsx ======
+interface ColorFieldProps {
+  control: Control<ShelterFormValues>;
+  disabled?: boolean;
+}
+
+// ====== src\components\shelterForm\fields\GenderField.tsx ======
+interface GenderFieldProps {
+  register: UseFormRegister<ShelterFormValues>;
+  requestType?: string;
+  disabled: boolean;
+}
+
+// ====== src\components\shelterForm\fields\RequestTypeField.tsx ======
+interface RequestTypeFieldProps {
+  register: UseFormRegister<ShelterFormValues>;
+  errors: FieldErrors<ShelterFormValues>;
+}
+
+// ====== src\components\shelterForm\fields\SpecialNeedsSection.tsx ======
+interface SpecialNeedsSectionProps {
+  control: Control<ShelterFormValues>;
+  disabled?: boolean;
+}
+
+// ====== src\components\shelterForm\shelterSchema.ts ======
+export type ShelterFormValues = z.infer<typeof shelterSchema>;
+
+// ====== src\components\shelterForm\specialNeedsTypes.tsx ======
+export interface SpecialNeedCheckboxProps {
+  item: SpecialNeedItem;
+  checked: boolean | undefined;
+  disabled: boolean | undefined;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
+
+// ====== src\components\shelterForm\specialNeedsTypes.tsx ======
+export interface SpecialNeedsListProps {
+  options: SpecialNeedItem[];
+  needs: string[] | undefined;
+  isLeukosisSelected: boolean | undefined;
+  onToggle: (newNeeds: string[]) => void;
+}
+
+// ====== src\components\shelterForm\specialNeedsTypes.tsx ======
+export interface SpecialNeedItem {
+  value: string;
+  label: string;
+}

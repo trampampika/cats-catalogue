@@ -1,14 +1,5 @@
-// src/app/profile/CatSection.tsx
-import type { Cat } from '../types';
+import type { CatSectionProps } from './types';
 import { CatCard } from './CatCard';
-
-export interface CatSectionProps {
-  title: string;
-  icon: string;
-  cats: Cat[];
-  onRemove: (cat: Cat) => void;
-  onCatClick?: (cat: Cat) => void;
-}
 
 export const CatSection: React.FC<CatSectionProps> = ({
   title,

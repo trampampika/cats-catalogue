@@ -38,7 +38,7 @@ export const SpecialNeedsList = ({
           checked={isChecked}
           disabled={isDisabled}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-            const current = needs ?? []; // ✅ Гарантируем, что current всегда string[]
+            const current = needs ?? [];
             const next = e.target.checked
               ? [...current, item.value]
               : current.filter((n) => n !== item.value);

@@ -1,193 +1,174 @@
-/* Затемнённый фон */
 .cat-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  padding: 16px;
-  animation: fadeIn 0.2s ease;
+  padding: 20px;
 }
 
-/* Контент модалки */
 .cat-modal-content {
   background: #fff;
-  border-radius: 16px;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 500px;
   width: 100%;
-  max-width: 720px;
   max-height: 90vh;
-  overflow-y: auto;
+  overflow: auto;
   position: relative;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  animation: slideIn 0.25s ease;
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 0;
+  color: #111;
 }
 
-/* Кнопка закрытия (крестик) */
-.cat-modal-close {
+.cat-modal-close-btn {
   position: absolute;
-  top: 12px;
-  right: 16px;
-  background: rgba(255, 255, 255, 0.9);
+  top: 8px;
+  right: 12px;
+  background: none;
   border: none;
-  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  z-index: 1;
+  line-height: 1;
+  padding: 0;
   width: 32px;
   height: 32px;
-  font-size: 24px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-modal-like-btn {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #e0e0e0;
+  background: #fff;
   cursor: pointer;
-  z-index: 10;
+  font-size: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s;
+  transition: all 0.2s;
+  z-index: 1;
 }
 
-.cat-modal-close:hover {
-  background: #f3f4f6;
+.cat-modal-like-btn.liked {
+  background: #ffebee;
 }
 
-/* Изображение */
-.cat-modal-image-wrapper {
-  background: #f9fafb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 280px;
+.cat-modal-like-btn:hover {
+  border-color: #f44336;
+  transform: scale(1.1);
+}
+
+.cat-modal-like-btn.liked:hover {
+  border-color: #c62828;
+  transform: scale(1.1);
 }
 
 .cat-modal-image {
-  width: 100%;
-  height: 100%;
+  width: 350px;
+  height: 350px;
   object-fit: cover;
-  min-height: 280px;
-}
-
-/* Информация */
-.cat-modal-info {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 16px auto;
+  background: #f0f0f0;
 }
 
 .cat-modal-title {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #111827;
+  margin: 0 0 12px;
+  font-size: 20px;
+  text-align: center;
 }
 
-/* Детали (dl/dt/dd) */
-.cat-modal-details {
+.cat-modal-info-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px 16px;
-  margin: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  color: #333;
 }
 
-.detail-row {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.cat-modal-label {
+  color: #666;
 }
 
-.detail-row dt {
-  font-size: 0.875rem;
-  color: #6b7280;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
+.cat-modal-full-width {
+  grid-column: 1 / -1;
 }
 
-.detail-row dd {
-  margin: 0;
-  font-size: 1rem;
-  color: #111827;
-  font-weight: 500;
-}
-
-/* Описание */
 .cat-modal-description {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #374151;
+  margin: 0 0 20px;
+  color: #333;
+  line-height: 1.5;
 }
 
-/* Кнопки действий */
-.cat-modal-actions {
+.cat-modal-actions-container {
   display: flex;
   gap: 12px;
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid #e5e7eb;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
-.btn-primary {
+.cat-modal-action-btn {
   flex: 1;
-  padding: 12px 20px;
+  padding: 10px 12px;
   background: #4f46e5;
-  color: white;
+  color: #fff;
+  border: 2px solid #4f46e5;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cat-modal-action-btn.added {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 2px solid #4caf50;
+  cursor: not-allowed;
+}
+
+.cat-modal-action-btn.breeding {
+  background: #7c3aed;
+  border: 2px solid #7c3aed;
+}
+
+.cat-modal-action-btn:hover:not(:disabled):not(.added) {
+  background: #4338ca;
+  transform: translateY(-2px);
+}
+
+.cat-modal-action-btn.breeding:hover:not(:disabled):not(.added) {
+  background: #6d28d9;
+}
+
+.cat-modal-close-bottom-btn {
+  width: 100%;
+  padding: 12px;
+  background: #4f46e5;
+  color: #fff;
   border: none;
   border-radius: 8px;
-  font-weight: 600;
   cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
   transition: background 0.2s;
 }
 
-.btn-primary:hover {
+.cat-modal-close-bottom-btn:hover {
   background: #4338ca;
 }
-
-.btn-secondary {
-  flex: 1;
-  padding: 12px 20px;
-  background: #f3f4f6;
-  color: #111827;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.btn-secondary:hover {
-  background: #e5e7eb;
-}
-
-/* Анимации */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideIn {
-  from { transform: translateY(12px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-/* Адаптив: на мобильных — вертикальная раскладка */
-@media (max-width: 640px) {
-  .cat-modal-content {
-    grid-template-columns: 1fr;
-    max-height: 95vh;
-  }
-
-  .cat-modal-image-wrapper {
-    min-height: 200px;
-  }
-
-  .cat-modal-details {
-    grid-template-columns: 1fr;
-  }
-
-  .cat-modal-actions {
-    flex-direction: column;
-  }
-}
-

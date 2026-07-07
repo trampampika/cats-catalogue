@@ -6,8 +6,8 @@ import "./ProfilePage.css";
 
 export const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
-  
-  // Забираем всё из контекста
+
+
   const {
     likedCats,
     catsForMeeting,
@@ -29,15 +29,6 @@ export const ProfilePage: React.FC = () => {
   const avatarUrl = "https://i.pravatar.cc/150?img=11";
   const defaultAvatar = "https://via.placeholder.com/150?text=👤";
 
-  const profileSectionHeaderStyle = {
-    margin: "0 0 16px 0",
-    fontSize: "18px",
-    color: "#333",
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-  };
-
   return (
     <div className="profile-page">
       <button
@@ -49,17 +40,10 @@ export const ProfilePage: React.FC = () => {
         ← Назад
       </button>
       <h2 className="profile-page__title">👤 Личный кабинет</h2>
-      <div
-        style={{
-          display: "flex",
-          gap: "24px",
-          margin: "0 auto",
-          maxWidth: "100%",
-          padding: "20px",
-        }}
-      >
+
+      <div className="profile-page__layout">
         {/* Левый блок (сайдбар) */}
-        <div style={{ width: "500px", flexShrink: 0, padding: "16px" }}>
+        <div className="profile-page__sidebar">
           {/* 👇 Карточка пользователя */}
           <div className="user-profile-card">
             <div className="user-profile-card__avatar-wrapper">
@@ -95,7 +79,7 @@ export const ProfilePage: React.FC = () => {
               />
             </div>
 
-            <div className="form-group" style={{ marginTop: "12px" }}>
+            <div className="form-group form-group--mt">
               <label htmlFor="lastName">Фамилия</label>
               <input
                 type="text"
@@ -139,7 +123,6 @@ export const ProfilePage: React.FC = () => {
               cats={userAddedCats}
               onRemove={userAddedHandlers.remove}
               onCatClick={handleCatClick}
-              style={profileSectionHeaderStyle}
               onPublishCat={handlePublishCat}
               onAddUserAdded={userAddedHandlers.add}
               onUnpublishCat={handleUnpublishCat}

@@ -1,27 +1,15 @@
 import { useState } from "react";
-import type { Cat } from "../types";
 import { CatCard } from "./CatCard";
 import { NewCatAddForm } from './NewCatAddForm';
+import "./MyCatSection.css";
+import type { CatSectionProps } from './types';
 
-export interface MyCatSectionProps {
-  title: string;
-  icon: string;
-  cats: Cat[];
-  onRemove: (cat: Cat) => void;
-  onCatClick?: (cat: Cat) => void;
-  style?: React.CSSProperties;
-  onPublishCat?: (cat: Cat) => void;
-  onUnpublishCat?: (cat: Cat) => void;
-  onAddUserAdded?: (cat: Cat) => void;
-}
-
-export const MyCatSection: React.FC<MyCatSectionProps> = ({
+export const MyCatSection: React.FC<CatSectionProps> = ({
   title,
   icon,
   cats,
   onRemove,
   onCatClick,
-  style,
   onPublishCat,
   onUnpublishCat,
   onAddUserAdded,
@@ -34,7 +22,7 @@ export const MyCatSection: React.FC<MyCatSectionProps> = ({
 
   return (
     <section className="profile-section">
-      <h3 className="profile-section__header" style={style}>
+      <h3 className="profile-section__header">
         {icon} {title}
         <span className="profile-section__badge">{cats.length}</span>
 
@@ -45,22 +33,6 @@ export const MyCatSection: React.FC<MyCatSectionProps> = ({
           onClick={() => setIsFormOpen(true)}
           title="Добавить кота"
           aria-label="Добавить кота"
-          style={{
-            marginLeft: 'auto',
-            width: '32px',
-            height: '32px',
-            borderRadius: '50%',
-            border: 'none',
-            background: '#3b82f6',
-            color: 'white',
-            fontSize: '20px',
-            fontWeight: 700,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 2px 4px rgba(59, 130, 246, 0.3)',
-          }}
         >
           +
         </button>
@@ -71,62 +43,29 @@ export const MyCatSection: React.FC<MyCatSectionProps> = ({
         <div
           className="modal-overlay"
           onClick={handleCloseForm}
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: 'rgba(0, 0, 0, 0.5)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1000,
-            padding: '16px',
-          }}
         >
           <div
             className="modal-content"
             onClick={(e) => e.stopPropagation()}
-            style={{
-              background: 'white',
-              borderRadius: '12px',
-              padding: '24px',
-              width: '100%',
-              maxWidth: '480px',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              position: 'relative',
-            }}
           >
             {/* Кнопка закрытия */}
             <button
               type="button"
+              className="modal-close-btn"
               onClick={handleCloseForm}
               aria-label="Закрыть"
-              style={{
-                position: 'absolute',
-                top: '12px',
-                right: '12px',
-                background: 'transparent',
-                border: 'none',
-                fontSize: '24px',
-                cursor: 'pointer',
-                color: '#64748b',
-                lineHeight: 1,
-              }}
             >
               ×
             </button>
 
-            <h3 style={{ marginTop: 0, marginBottom: '16px', fontSize: '18px' }}>
+            <h3 className="modal-title">
               ➕ Добавить нового кота
             </h3>
 
             <NewCatAddForm
               onPublishCat={onPublishCat}
               onAddUserAdded={onAddUserAdded}
-              onSubmitSuccess={handleCloseForm} // 👈 Автоматическое закрытие после submit
+              onSubmitSuccess={handleCloseForm}
             />
           </div>
         </div>

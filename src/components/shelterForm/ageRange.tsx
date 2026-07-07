@@ -1,5 +1,6 @@
 import { Col, InputNumber, Row, Slider, Space } from "antd";
 import { useEffect, useState } from "react";
+import './AgeRange.css';
 
 interface AgeRangeProps {
   value?: [number, number];
@@ -8,7 +9,7 @@ interface AgeRangeProps {
   min?: number;
   max?: number;
   step?: number;
-  disabled?: boolean; // ✅ Опциональный проп
+  disabled?: boolean;
 }
 
 export const AgeRange = ({
@@ -18,7 +19,7 @@ export const AgeRange = ({
   min = 0,
   max = 40,
   step = 1,
-  disabled, // ✅ По умолчанию отключено
+  disabled,
 }: AgeRangeProps) => {
   const [localRange, setLocalRange] = useState<[number, number]>([min, max]);
 
@@ -56,11 +57,11 @@ export const AgeRange = ({
   const displayValue = value ?? localRange;
 
   return (
-    <div style={{ width: "30%", padding: "4px 0" }}>
-      <label style={{ color: disabled ? "#0c0000" : undefined }}>Возраст</label>
+    <div className={`age-range-container ${disabled ? 'disabled' : ''}`}>
+      <label className="age-range-label">Возраст</label>
       <Row
         align="middle"
-        style={{ padding: "20px 0", gap: "1px", width: 200, height: 90 }}
+        className="age-range-row"
       >
         <Col span={16}>
           <Slider
@@ -76,16 +77,7 @@ export const AgeRange = ({
                 ? false
                 : {
                     open: true,
-                    overlayInnerStyle: {
-                      backgroundColor: "#0ea4e9",
-                      color: "#fff",
-                      fontSize: "13px",
-                      padding: "2px 5px",
-                      borderRadius: "6px",
-                      textAlign: "center",
-                      minHeight: "2px",
-                      height: "25px",
-                    },
+                    overlayClassName: 'age-range-tooltip',
                   }
             }
           />
@@ -97,19 +89,17 @@ export const AgeRange = ({
               max={displayValue[1]}
               value={displayValue[0]}
               onChange={onMinChange}
-              style={{ width: 40, height: 25 }}
+              className="age-range-input"
               controls={false}
               disabled={disabled}
             />
-            <span style={{ color: disabled ? "#ccc" : "#6b5757", margin: "0 9px" }}>
-              —
-            </span>
+            <span className="age-range-separator">—</span>
             <InputNumber
               min={displayValue[0]}
               max={max}
               value={displayValue[1]}
               onChange={onMaxChange}
-              style={{ width: 40, height: 25 }}
+              className="age-range-input"
               controls={false}
               disabled={disabled}
             />

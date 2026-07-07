@@ -1,0 +1,5 @@
+src/app/profile/PhotoUploaderModal.tsx:121:                style={{ display: "none" }}
+src/app/profile/PhotoUploaderModal.tsx:128:              <div style={{ fontSize: 12, color: "#64748b", marginTop: 4 }}>
+src/components/catCell/CatCell.tsx:38:        <h3 style={{ margin: "0 0 10px 0" }}>{name}</h3>
+src/components/catCell/CatCell.tsx:39:        <p style={{ margin: 0 }}>
+src/components/shelterForm/SpecialNeedsList.tsx:10:  <label style={{ opacity: disabled ? 0.6 : 1 }}>

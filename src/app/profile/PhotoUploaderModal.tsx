@@ -1,63 +1,29 @@
 import React, { useState, useEffect, useRef, type ChangeEvent } from "react";
 import type { Cat } from "../types";
-import { INITIAL_CATS } from "../data/catGenerator";
-import "./PhotoUploader.css"; // ✅ Правильный импорт CSS файла
-
-const STORAGE_KEY = "app_user_photo_700x700";
-const TARGET_SIZE = 700;
-const JPEG_QUALITY = 0.85;
-
-const createUserCat = (img: string, name = "Новый кот"): Cat => {
-  const template = INITIAL_CATS[0];
-  return {
-    ...template,
-    id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    name,
-    img,
-  };
-};
-
-const resizeImageTo700 = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const objectUrl = URL.createObjectURL(file);
-
-    img.onload = () => {
-      URL.revokeObjectURL(objectUrl);
-      const canvas = document.createElement("canvas");
-      canvas.width = TARGET_SIZE;
-      canvas.height = TARGET_SIZE;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return reject(new Error("Canvas API недоступен"));
-
-      const scale = Math.max(TARGET_SIZE / img.width, TARGET_SIZE / img.height);
-      const w = img.width * scale;
-      const h = img.height * scale;
-      const x = (TARGET_SIZE - w) / 2;
-      const y = (TARGET_SIZE - h) / 2;
-
-      ctx.drawImage(img, x, y, w, h);
-      resolve(canvas.toDataURL("image/jpeg", JPEG_QUALITY));
-    };
-
-    img.onerror = () => {
-      URL.revokeObjectURL(objectUrl);
-      reject(new Error("Не удалось прочитать изображение"));
-    };
-
-    img.src = objectUrl;
-  });
-};
+import {
+  IMAGE_CONSTANTS,
+  createUserCat,
+  resizeImageTo700,
+  handleImageError,
+} from "./imageHelpers";
+import "./PhotoUploader.css";
 
 export interface PhotoUploaderModalProps {
-  value?: Cat | null;
-  onChange?: (cat: Cat | null) => void;
+  value?: Cat | string | null;
+  onChange?: (value: Cat | string | null) => void;
 }
 
 export const PhotoUploaderModal: React.FC<PhotoUploaderModalProps> = ({
+  value,
   onChange,
 }) => {
-  const [imageData, setImageData] = useState<string | null>(null);
+  const [imageData, setImageData] = useState<string | null>(() => {
+    if (!value) return null;
+    if (typeof value === "string") return value;
+    if (typeof value === "object" && "img" in value) return value.img;
+    return null;
+  });
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -85,23 +51,16 @@ export const PhotoUploaderModal: React.FC<PhotoUploaderModalProps> = ({
 
     try {
       const resizedBase64 = await resizeImageTo700(file);
-      
       setImageData(resizedBase64);
 
       const newCat = createUserCat(resizedBase64);
-
       if (onChange) {
         onChange(newCat);
       }
 
       setIsModalOpen(false);
     } catch (err) {
-      const e = err as Error | DOMException;
-      if (e instanceof DOMException && e.name === "QuotaExceededError") {
-        setError("Хранилище переполнено");
-      } else {
-        setError(e.message || "Ошибка обработки");
-      }
+      setError(handleImageError(err));
     } finally {
       setIsProcessing(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -109,7 +68,7 @@ export const PhotoUploaderModal: React.FC<PhotoUploaderModalProps> = ({
   };
 
   const clearPhoto = () => {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(IMAGE_CONSTANTS.STORAGE_KEY);
     setImageData(null);
     setError(null);
 

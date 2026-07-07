@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { CatCell } from "../components/catCell/CatCell.tsx";
 import { useCatContext } from "../app/context/CatContext.tsx";
 import { isCatMatchFilters } from "../app/utils/filterCats.ts";
+import styles from "./CatList.module.css"; // Импортируем стили
+
 interface CatListProps {
   searchQuery: string;
 }
@@ -21,15 +23,7 @@ export const CatList = ({ searchQuery }: CatListProps) => {
 
   if (displayedCats.length === 0) {
     return (
-      <div
-        className="empty-state"
-        style={{
-          gridColumn: "1 / -1",
-          textAlign: "center",
-          padding: "40px",
-          color: "#999",
-        }}
-      >
+      <div className={styles.emptyState}>
         Коты не найдены по заданным критериям.
       </div>
     );

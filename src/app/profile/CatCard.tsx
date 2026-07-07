@@ -1,7 +1,5 @@
-// src/app/profile/CatCard.tsx
 import type { Cat } from '../types';
 
-// 👇 Вспомогательная функция остаётся здесь — просто и удобно
 const getAgeForm = (age: number): string => {
   if (age === 1) return 'год';
   if (age < 5) return 'года';

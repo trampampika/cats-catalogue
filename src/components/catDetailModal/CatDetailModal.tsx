@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useCatContext } from "../../app/context/CatContext.tsx";
+import './CatDetailModal.css';
 
 export function CatDetailModal() {
   const {
@@ -14,69 +15,37 @@ export function CatDetailModal() {
     breedingHandlers,
   } = useCatContext();
 
-  // Модалка сама проверяет, нужен ли ей рендеринг
-  if (!selectedCat) return null;
-
-  const cat = selectedCat;
-
-  // Обработчик закрытия по Escape
   useEffect(() => {
+    if (!selectedCat) return;
+
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && handleCloseDetail();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [handleCloseDetail]);
+  }, [handleCloseDetail, selectedCat]);
 
-  // SSR-защита
+  if (!selectedCat) return null;
+  const cat = selectedCat;
+
   if (typeof window === "undefined") return null;
 
-  // Вычисляем состояния прямо здесь
   const isLiked = likedCats.some((c) => c.id === cat.id);
   const isInMeetingList = catsForMeeting.some((c) => c.id === cat.id);
   const isInBreedingList = catsForBreeding.some((c) => c.id === cat.id);
 
-  // 🔧 Безопасное извлечение requestType (строка или массив)
   const rawRequestType = Array.isArray(cat.requestType)
     ? cat.requestType.join(", ")
     : cat.requestType || "";
 
-  // Нормализуем для логики: нижний регистр, без пробелов по краям
   const reqTypeNormalized = String(rawRequestType).toLowerCase().trim();
 
-  // 🎨 Стили
-  const likeButtonStyle = {
-    position: "absolute" as const, top: 8, left: 12, width: 36, height: 36,
-    borderRadius: "50%", border: "2px solid #e0e0e0",
-    background: isLiked ? "#ffebee" : "#fff", cursor: "pointer",
-    fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center",
-    transition: "all 0.2s", zIndex: 1,
-  } as const;
-
-  const actionButtonStyle = (isActive: boolean, isAdded: boolean) => ({
-    flex: 1,
-    padding: "10px 12px",
-    background: isAdded ? "#e8f5e9" : isActive ? "#4f46e5" : "#e0e0e0",
-    color: isAdded ? "#2e7d32" : isActive ? "#fff" : "#999",
-    border: `2px solid ${isAdded ? "#4caf50" : isActive ? "#4f46e5" : "#ccc"}`,
-    borderRadius: 8,
-    cursor: isActive || isAdded ? "pointer" : "not-allowed",
-    fontWeight: 600,
-    fontSize: 13,
-    transition: "all 0.2s",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-  } as const);
-
-  // ✅ Гибкая логика отображения кнопок (поддерживает рус/англ/пустые значения)
-  const showMeetingButton = 
+  const showMeetingButton =
     reqTypeNormalized === "" ||
     reqTypeNormalized === "meeting" ||
     reqTypeNormalized === "компаньон" ||
     reqTypeNormalized.includes("встреч") ||
     reqTypeNormalized === "for_meeting";
 
-  const showBreedingButton = 
+  const showBreedingButton =
     reqTypeNormalized === "" ||
     reqTypeNormalized === "breeding" ||
     reqTypeNormalized === "вязка" ||
@@ -84,132 +53,70 @@ export function CatDetailModal() {
     reqTypeNormalized === "for_breeding";
 
   return createPortal(
-    <div 
-      style={{
-        position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        zIndex: 1000, padding: 20,
-      }}
-      onClick={handleCloseDetail}
-    >
-      <div
-        style={{
-          background: "#fff", borderRadius: 12, padding: 20,
-          maxWidth: 500, width: "100%", maxHeight: "90vh", overflow: "auto",
-          position: "relative", color: "#111",
-        }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* 🔴 Кнопка закрытия (крестик) */}
+    <div className="cat-modal-backdrop" onClick={handleCloseDetail}>
+      <div className="cat-modal-content" onClick={(e) => e.stopPropagation()}>
+
         <button
+          className="cat-modal-close-btn"
           onClick={handleCloseDetail}
-          style={{
-            position: "absolute", top: 8, right: 12, background: "none",
-            border: "none", fontSize: 24, cursor: "pointer", color: "#666", zIndex: 1,
-            lineHeight: 1, padding: 0, width: 32, height: 32,
-            display: "flex", alignItems: "center", justifyContent: "center",
-          }}
           title="Закрыть"
         >
           ×
         </button>
 
-        {/* ❤️ Кнопка лайка */}
         <button
+          className={`cat-modal-like-btn ${isLiked ? 'liked' : ''}`}
           onClick={(e) => { e.stopPropagation(); handleToggleLike(cat); }}
-          style={likeButtonStyle}
           title={isLiked ? "Убрать из избранного" : "Добавить в избранное"}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = isLiked ? "#c62828" : "#f44336";
-            e.currentTarget.style.transform = "scale(1.1)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = "#e0e0e0";
-            e.currentTarget.style.transform = "scale(1)";
-          }}
         >
           {isLiked ? "❤️" : "🤍"}
         </button>
 
-        {/* 🖼 Изображение кота */}
         <img
-          src={cat.img} alt={cat.name}
-          style={{ 
-            width: 350, height: 350, objectFit: "cover", borderRadius: 8,
-            display: "block", margin: "0 auto 16px auto", background: "#f0f0f0",
-          }}
-          onError={(e) => { 
-            (e.target as HTMLImageElement).src = "https://via.placeholder.com/400x350?text=No+Image"; 
+          src={cat.img}
+          alt={cat.name}
+          className="cat-modal-image"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = "https://via.placeholder.com/400x350?text=No+Image";
           }}
         />
-        
-        {/* 📋 Информация */}
-        <h2 style={{ margin: "0 0 12px", fontSize: 20, textAlign: "center" }}>
-          {cat.name}
-        </h2>
-        
-        <div style={{ 
-          display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px 12px",
-          fontSize: 14, marginBottom: 16, color: "#333",
-        }}>
-          <div><b style={{color:"#666"}}>Пол:</b> {cat.gender}</div>
-          <div><b style={{color:"#666"}}>Возраст:</b> {cat.age}</div>
-          <div><b style={{color:"#666"}}>Город:</b> {cat.city}</div>
-          <div><b style={{color:"#666"}}>Окрас:</b> {cat.color}</div>
-          <div><b style={{color:"#666"}}>Особые:</b> {cat.specialNeeds ? "Да" : "Нет"}</div>
+
+        <h2 className="cat-modal-title">{cat.name}</h2>
+
+        <div className="cat-modal-info-grid">
+          <div><b className="cat-modal-label">Пол:</b> {cat.gender}</div>
+          <div><b className="cat-modal-label">Возраст:</b> {cat.age}</div>
+          <div><b className="cat-modal-label">Город:</b> {cat.city}</div>
+          <div><b className="cat-modal-label">Окрас:</b> {cat.color}</div>
+          <div><b className="cat-modal-label">Особые:</b> {cat.specialNeeds ? "Да" : "Нет"}</div>
           {rawRequestType && (
-            <div style={{gridColumn: "1/-1"}}>
-              <b style={{color:"#666"}}>Запрос:</b> {rawRequestType}
+            <div className="cat-modal-full-width">
+              <b className="cat-modal-label">Запрос:</b> {rawRequestType}
             </div>
           )}
         </div>
 
-        {cat.description && (
-          <p style={{margin: "0 0 20px", color: "#333", lineHeight: 1.5}}>
-            {cat.description}
-          </p>
+            {cat.description && (
+          <p className="cat-modal-description">{cat.description}</p>
         )}
 
-        {/* 🔘 Кнопки действия: Встреча / Вязка */}
         {(showMeetingButton || showBreedingButton) && (
-          <div style={{ 
-            display: "flex", gap: 12, marginBottom: 16, flexWrap: "wrap" as const 
-          }}>
+          <div className="cat-modal-actions-container">
             {showMeetingButton && (
               <button
+                className={`cat-modal-action-btn ${isInMeetingList ? 'added' : ''}`}
                 onClick={(e) => { e.stopPropagation(); meetingHandlers.add(cat); }}
-                style={actionButtonStyle(true, isInMeetingList)}
                 disabled={isInMeetingList}
-                onMouseEnter={(e) => {
-                  if (!isInMeetingList) {
-                    e.currentTarget.style.background = "#4338ca";
-                    e.currentTarget.style.transform = "translateY(-2px)";
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = isInMeetingList ? "#e8f5e9" : "#4f46e5";
-                  e.currentTarget.style.transform = "translateY(0)";
-                }}
               >
                 {isInMeetingList ? "✅ Встреча назначена" : "🤝 Назначить встречу"}
               </button>
             )}
-            
+
             {showBreedingButton && (
               <button
+                className={`cat-modal-action-btn breeding ${isInBreedingList ? 'added' : ''}`}
                 onClick={(e) => { e.stopPropagation(); breedingHandlers.add(cat); }}
-                style={actionButtonStyle(true, isInBreedingList)}
                 disabled={isInBreedingList}
-                onMouseEnter={(e) => {
-                  if (!isInBreedingList) {
-                    e.currentTarget.style.background = "#7c3aed";
-                    e.currentTarget.style.transform = "translateY(-2px)";
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = isInBreedingList ? "#e8f5e9" : "#7c3aed";
-                  e.currentTarget.style.transform = "translateY(0)";
-                }}
               >
                 {isInBreedingList ? "✅ Вязка запрошена" : "🐱 Запросить вязку"}
               </button>
@@ -217,16 +124,9 @@ export function CatDetailModal() {
           </div>
         )}
 
-        {/* 🔘 Кнопка закрытия внизу */}
         <button
+          className="cat-modal-close-bottom-btn"
           onClick={handleCloseDetail}
-          style={{
-            width: "100%", padding: 12, background: "#4f46e5", color: "#fff",
-            border: "none", borderRadius: 8, cursor: "pointer", fontWeight: 600,
-            fontSize: 14, transition: "background 0.2s",
-          }}
-          onMouseEnter={(e) => e.currentTarget.style.background = "#4338ca"}
-          onMouseLeave={(e) => e.currentTarget.style.background = "#4f46e5"}
         >
           Закрыть
         </button>

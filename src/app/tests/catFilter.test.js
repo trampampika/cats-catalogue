@@ -6,13 +6,12 @@ const requestTypeMap = {
 };
 
 const isCatMatchFilters = (cat, currentFilters) => {
-  // 1. Проверка типа запроса
   if (currentFilters.requestType && currentFilters.requestType !== "") {
     const expectedType = requestTypeMap[currentFilters.requestType];
     if (!expectedType || cat.requestType !== expectedType) return false;
   }
 
-  // 2. Проверка пола
+
   if (
     currentFilters.gender &&
     currentFilters.gender !== "Не важно" &&
@@ -21,7 +20,7 @@ const isCatMatchFilters = (cat, currentFilters) => {
     if (cat.gender !== currentFilters.gender) return false;
   }
 
-  // 3. Проверка цвета
+
   if (
     currentFilters.color &&
     Array.isArray(currentFilters.color) &&
@@ -30,7 +29,7 @@ const isCatMatchFilters = (cat, currentFilters) => {
     if (!currentFilters.color.includes(cat.color)) return false;
   }
 
-  // 4. Проверка города
+
   if (currentFilters.city && currentFilters.city !== "") {
     const filterCityName =
       typeof currentFilters.city === "object"
@@ -83,7 +82,7 @@ const mockCats = [
   },
 ];
 
-// ========== ТЕСТЫ ==========
+
 
 describe("Логика фильтрации котов (isCatMatchFilters)", () => {
   test('ДОЛЖЕН вернуть только Беллу, если выбран город "Новосибирск" и цвет "Чёрно-белый"', () => {
@@ -181,7 +180,6 @@ describe("Логика фильтрации котов (isCatMatchFilters)", () 
   });
 
   test("Фильтрация по requestType через маппинг", () => {
-    // Передаем ключ 'meeting', который должен замаппиться в 'Компаньон'
     const filters = { requestType: "meeting" };
     const result = mockCats.filter((cat) => isCatMatchFilters(cat, filters));
 

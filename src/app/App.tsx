@@ -19,9 +19,9 @@ export default function App() {
           path="/"
           element={
             <div>
-              <InputSearch 
-                value={inputValue} 
-                onChange={setInputValue} 
+              <InputSearch
+                value={inputValue}
+                onChange={setInputValue}
               />
               <div className="cells-grid-wrapper">
                 <ShelterForm />

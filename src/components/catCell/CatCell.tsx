@@ -12,17 +12,17 @@ export const CatCell = ({ cat }: CatCellProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const { handleCatClick } = useCatContext();
 
-  // Вычисляем стили внутри компонента
+
   const cellStyle = {
     ...baseStyle,
     backgroundImage: `url(${cat.img})`,
     cursor: "pointer",
   };
 
-  // Деструктурируем поля кота для отображения
+
   const { name, requestType, gender, age, city, specialNeeds, color } = cat;
 
-  // Форматируем requestType (может быть строкой или массивом)
+
   const requestTypesDisplay = Array.isArray(requestType)
     ? requestType.join(", ")
     : requestType || "";

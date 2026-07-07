@@ -1,6 +1,3 @@
-/* ProfilePage.css */
-
-/* ===== Карточка пользователя ===== */
 .user-profile-card {
   display: flex;
   align-items: center;
@@ -52,7 +49,7 @@
   color: #666;
 }
 
-/* ===== Форма с read-only полем ===== */
+
 .profile-form {
   padding: 12px 0;
 }
@@ -61,6 +58,10 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.form-group--mt {
+  margin-top: 12px;
 }
 
 .form-group label {
@@ -78,8 +79,8 @@
   color: #333;
   cursor: default;
   transition: border-color 0.2s;
-  width: 70%; /* 👈 ДОБАВЛЕНО: чтобы инпут занимал всю ширину сайдбара */
-  box-sizing: border-box; /* 👈 ДОБАВЛЕНО: чтобы padding не ломал ширину */
+  width: 70%;
+  box-sizing: border-box;
 }
 
 .profile-input:focus {
@@ -87,15 +88,29 @@
   border-color: #1976d2;
 }
 
-/* Контейнер страницы */
+
 .profile-page {
   padding: 24px;
-  flex: 1; /* 👈 ИЗМЕНЕНО: заставляет блок занимать всё оставшееся пространство */
-  min-width: 0; /* 👈 ДОБАВЛЕНО: защищает от переполнения flex-контейнера */
-  /* max-width: 900px;  👈 УДАЛИТЕ ЭТУ СТРОКУ */
+  flex: 1;
+  min-width: 0;
 }
 
-/* Кнопка «Назад» */
+
+.profile-page__layout {
+  display: flex;
+  gap: 24px;
+  margin: 0 auto;
+  max-width: 100%;
+  padding: 20px;
+}
+
+.profile-page__sidebar {
+  width: 500px;
+  flex-shrink: 0;
+  padding: 16px;
+}
+
+
 .profile-page__back-button {
   margin-bottom: 24px;
   padding: 8px 16px;
@@ -111,13 +126,13 @@
   background: #e0e0e0;
 }
 
-/* Заголовок страницы */
+
 .profile-page__title {
   margin: 0 0 24px 0;
   font-size: 24px;
 }
 
-/* Секция со списком */
+
 .profile-section {
   margin-bottom: 32px;
   padding: 20px;
@@ -126,7 +141,7 @@
   border: 1px solid #e0e0e0;
 }
 
-/* Заголовок секции */
+
 .profile-section__header {
   margin: 0 0 16px 0;
   font-size: 18px;
@@ -136,7 +151,7 @@
   gap: 8px;
 }
 
-/* Бейдж с количеством */
+
 .profile-section__badge {
   display: inline-block;
   padding: 2px 8px;
@@ -148,15 +163,14 @@
   margin-left: 8px;
 }
 
-/* Сетка карточек */
+
 .profile-section__grid {
   display: grid;
-  /* 👇 ИЗМЕНЕНО: увеличили минимальную ширину карточки с 180px до 250px */
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
 }
 
-/* Пустое состояние */
+
 .profile-section__empty {
   padding: 24px;
   text-align: center;
@@ -167,7 +181,7 @@
   border: 1px dashed #ddd;
 }
 
-/* Карточка кота */
+
 .cat-card {
   position: relative;
   background: #f9f9f9;
@@ -178,7 +192,7 @@
   cursor: default;
 }
 
-/* Карточка кликабельна — добавляем класс через prop */
+
 .cat-card--clickable {
   cursor: pointer;
 }
@@ -188,23 +202,23 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Изображение в карточке */
+
 .cat-card__image {
   width: 100%;
-  height: 200px; /* 👈 ИЗМЕНЕНО: увеличили высоту с 140px до 200px, чтобы пропорции были лучше */
+  height: 200px;
   object-fit: cover;
   display: block;
 }
 
-/* Информация о коте */
+
 .cat-card__info {
-  padding: 12px; /* 👈 УВЕЛИЧЕНО: чуть больше отступы внутри карточки */
+  padding: 12px;
 }
 
-/* Имя кота */
+
 .cat-card__name {
   margin: 0 0 6px 0;
-  font-size: 16px; /* 👈 УВЕЛИЧЕНО: чуть крупнее шрифт */
+  font-size: 16px;
   font-weight: 600;
   color: #333;
   white-space: nowrap;
@@ -212,19 +226,19 @@
   text-overflow: ellipsis;
 }
 
-/* Мета-информация (возраст, город, окрас) */
+
 .cat-card__meta {
-  font-size: 13px; /* 👈 УВЕЛИЧЕНО: чуть крупнее для читаемости */
+  font-size: 13px;
   color: #666;
   margin: 3px 0;
 }
 
-/* Кнопка удаления */
+
 .cat-card__remove {
   position: absolute;
   top: 8px;
   right: 8px;
-  width: 32px;  /* 👈 УВЕЛИЧЕНО: кнопка стала больше */
+  width: 32px;
   height: 32px;
   border-radius: 50%;
   border: none;

@@ -1,68 +1,58 @@
 import type { ChangeEvent } from "react";
+import './ColorList.css';
 
 interface ColorCheckboxProps {
   colorName: string;
   checked: boolean | undefined;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  disabled?: boolean; // ✅ Новый проп
+  disabled?: boolean;
 }
 
 interface ColorListProps {
   catColorsList: string[];
   colors?: string[];
   onToggle: (nextColors: string[]) => void;
-  disabled?: boolean; // ✅ Опциональный проп для управления состоянием
+  disabled?: boolean;
 }
 
-// 🔹 Компонент списка цветов
 export const ColorList = ({
   catColorsList,
   colors,
   onToggle,
   disabled,
 }: ColorListProps) => (
-  <>
-    <div>
-      {catColorsList.map((colorName) => (
-        <ColorCheckbox
-          key={colorName}
-          colorName={colorName}
-          checked={colors?.includes(colorName)}
-          disabled={disabled} // ✅ Передаём disabled в чекбокс
-          onChange={(e) => {
-            if (disabled) return; // ✅ Защита от изменений
-            const current = colors || [];
-            const next = e.target.checked
-              ? [...current, colorName]
-              : current.filter((c) => c !== colorName);
-            onToggle(next);
-          }}
-        />
-      ))}
-    </div>
-  </>
+  <div>
+    {catColorsList.map((colorName) => (
+      <ColorCheckbox
+        key={colorName}
+        colorName={colorName}
+        checked={colors?.includes(colorName)}
+        disabled={disabled} 
+        onChange={(e) => {
+          if (disabled) return;
+          const current = colors || [];
+          const next = e.target.checked
+            ? [...current, colorName]
+            : current.filter((c) => c !== colorName);
+          onToggle(next);
+        }}
+      />
+    ))}
+  </div>
 );
 
-// 🔹 Компонент отдельного чекбокса
 const ColorCheckbox = ({
   colorName,
   checked,
   onChange,
-  disabled = true, // ✅ По умолчанию отключено
+  disabled = true,
 }: ColorCheckboxProps) => (
-  <div
-    style={{
-      cursor: disabled ? "not-allowed" : "pointer",
-      color: disabled ? "#ccc" : undefined,
-      opacity: disabled ? 0.7 : 1,
-      transition: "opacity 0.2s",
-    }}
-  >
+  <div className={`color-checkbox ${disabled ? 'disabled' : ''}`}>
     <input
       type="checkbox"
       checked={checked}
       onChange={onChange}
-      disabled={disabled} // ✅ Нативный атрибут disabled
+      disabled={disabled}
     />{" "}
     {colorName}
   </div>

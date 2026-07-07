@@ -1,13 +1,13 @@
 import { useState, useMemo } from "react";
 import type { ChangeEvent } from "react";
-import { autoConpleateStyle, ulStyle} from "./style/autocompleate_style.ts";
 import type { AutocompleteInputProps } from "./autoCompleateTypes.ts";
+import './AutocompleteInput.css';
 
 export const AutocompleteInput = ({
   value = "",
   onChange,
   options,
-  isDisabled = true, // ✅ По умолчанию отключено (было: false)
+  isDisabled = true,
 }: AutocompleteInputProps) => {
 
   const [isOpen, setIsOpen] = useState(false);
@@ -26,14 +26,14 @@ export const AutocompleteInput = ({
   }, [value, options]);
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (isDisabled) return; // ✅ Защита от изменений
+    if (isDisabled) return;
     const val = e.target.value;
     onChange(val);
     setIsOpen(true);
   };
 
   const handleSelect = (option: string) => {
-    if (isDisabled) return; // ✅ Защита от изменений
+    if (isDisabled) return;
     onChange(option);
     setIsOpen(false);
   };
@@ -43,37 +43,24 @@ export const AutocompleteInput = ({
   };
 
   return (
-    <div style={{ position: "relative", width: "300px" }}>
+    <div className="autocomplete-container">
       <input
         disabled={isDisabled}
         type="text"
         value={value}
         onChange={handleInputChange}
         onBlur={handleBlur}
-        onFocus={() => !isDisabled && setIsOpen(true)} // ✅ Не открывать при фокусе, если отключено
+        onFocus={() => !isDisabled && setIsOpen(true)}
         placeholder="Начните вводить..."
-        style={{
-          width: "100%",
-          padding: "8px",
-          boxSizing: "border-box",
-          // ✅ Визуальная индикация отключенного состояния
-          cursor: isDisabled ? "not-allowed" : "text",
-          backgroundColor: isDisabled ? "#f5f5f5" : "#fff",
-          color: isDisabled ? "#999" : undefined,
-        }}
+        className={`autocomplete-input ${isDisabled ? 'disabled' : ''}`}
       />
       {isOpen && !isDisabled && filteredOptions.length > 0 && (
-        <ul style={ulStyle}>
+        <ul className="autocomplete-list">
           {filteredOptions.map((opt) => (
             <li
               key={opt}
               onClick={() => handleSelect(opt)}
-              style={{
-                padding: "8px",
-                cursor: isDisabled ? "not-allowed" : "pointer",
-                color: isDisabled ? "#ffffff" : undefined,
-                backgroundColor: isDisabled ? "#ffffff": "#ffffff"
-              }}
+              className="autocomplete-list-item"
             >
               {opt}
             </li>
@@ -81,7 +68,7 @@ export const AutocompleteInput = ({
         </ul>
       )}
       {isOpen && !isDisabled && value && filteredOptions.length === 0 && (
-        <div style={autoConpleateStyle}>Ничего не найдено</div>
+        <div className="autocomplete-not-found">Ничего не найдено</div>
       )}
     </div>
   );

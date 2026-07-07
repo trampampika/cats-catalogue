@@ -5,15 +5,15 @@ import {
   useMemo,
   useCallback,
   useEffect,
-  ReactNode,
 } from "react";
+import type { ReactNode } from "react";
 import { INITIAL_CATS } from "../data/catGenerator.ts";
 import { INITIAL_FILTERS } from "../consts/filters.ts";
 import type { ShelterFilters, Cat } from "../types.ts";
 import { useCatListHandlers, getFromStorage } from "../utils/useCatListHandlers.ts";
+import type { CatListHandlers } from "../utils/useCatListHandlers.ts";
 
 interface CatContextValue {
-  // Данные
   filters: ShelterFilters;
   selectedCat: Cat | null;
   likedCats: Cat[];
@@ -22,13 +22,11 @@ interface CatContextValue {
   userAddedCats: Cat[];
   allCats: Cat[];
 
-  // Хендлеры списков профиля
-  likedHandlers: ReturnType<typeof useCatListHandlers>;
-  meetingHandlers: ReturnType<typeof useCatListHandlers>;
-  breedingHandlers: ReturnType<typeof useCatListHandlers>;
-  userAddedHandlers: ReturnType<typeof useCatListHandlers>;
+  likedHandlers: CatListHandlers;
+  meetingHandlers: CatListHandlers;
+  breedingHandlers: CatListHandlers;
+  userAddedHandlers: CatListHandlers;
 
-  // Actions
   setFilters: (filters: ShelterFilters) => void;
   handleCatClick: (cat: Cat) => void;
   handleCloseDetail: () => void;
@@ -58,13 +56,11 @@ export function CatProvider({ children }: { children: ReactNode }) {
     ...INITIAL_CATS,
   ]);
 
-  // === Хендлеры для списков профиля ===
   const likedHandlers = useCatListHandlers(setLikedCats);
   const meetingHandlers = useCatListHandlers(setCatsForMeeting);
   const breedingHandlers = useCatListHandlers(setCatsForBreeding);
   const userAddedHandlers = useCatListHandlers(setUserAddedCats);
 
-  // === Колбэки ===
   const handleCatClick = useCallback((cat: Cat) => {
     setSelectedCat(cat);
   }, []);

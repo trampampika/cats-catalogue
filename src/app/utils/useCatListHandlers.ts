@@ -1,4 +1,3 @@
-// utils/useCatListHandlers.ts
 import { useCallback } from "react";
 import type { Cat } from "../types";
 
@@ -7,10 +6,6 @@ export type CatListHandlers = {
   remove: (cat: Cat) => void;
 };
 
-/**
- * Кастомный хук для создания обработчиков списка котов.
- * Имя функции должно начинаться с "use", чтобы React разрешал вызов хуков внутри.
- */
 export function useCatListHandlers(
   setter: React.Dispatch<React.SetStateAction<Cat[]>>
 ): CatListHandlers {
@@ -26,7 +21,6 @@ export function useCatListHandlers(
 
   return { add, remove };
 }
-
 
 export function getFromStorage<T>(key: string, fallback: T): T {
   try {

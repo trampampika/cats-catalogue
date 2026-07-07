@@ -1,5 +1,5 @@
 export interface SpecialNeedCheckboxProps {
-  item: { value: string; label: string };
+  item: SpecialNeedItem;
   checked: boolean | undefined;
   disabled: boolean | undefined;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;

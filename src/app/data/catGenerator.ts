@@ -30,6 +30,8 @@ function generateInitialCats() {
 }
 
 export function createCatFromImage(imgPath: string) {
+  const hasSpecialNeeds = Math.random() > 0.7;
+
   return {
     id: generateId(),
     img: imgPath,
@@ -39,8 +41,10 @@ export function createCatFromImage(imgPath: string) {
       requestTypesOptions[Math.floor(Math.random() * requestTypesOptions.length)],
     gender: genders[Math.floor(Math.random() * genders.length)],
     city: cities[Math.floor(Math.random() * cities.length)],
-    specialNeeds:
-      specialNeedsList[Math.floor(Math.random() * specialNeedsList.length)],
+    specialNeeds: hasSpecialNeeds,
+    needs: hasSpecialNeeds
+      ? [specialNeedsList[Math.floor(Math.random() * specialNeedsList.length)]]
+      : undefined,
     color: detectCatColorByImg(imgPath),
   };
 }
