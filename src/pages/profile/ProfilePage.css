@@ -1,0 +1,285 @@
+.user-profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #fff;
+  gap: 16px;
+}
+
+.card-minimal {
+  background: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card-minimal h3 {
+  margin-bottom: 16px;
+  color: #2c3e50;
+}
+
+.card-minimal .info-row {
+  display: flex;
+  align-items: center;
+  gap: 53px;
+  padding: 24px 0;
+  color: #555;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.card-minimal .info-row:last-child {
+  border-bottom: none;
+}
+
+.card-minimal .label {
+  font-weight: 600;
+  color: #4a90d9;
+  min-width: 110px;
+}
+
+.user-profile-card__avatar-wrapper {
+  flex-shrink: 0;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #f5f5f5;
+  border: 2px solid #e3f2fd;
+}
+
+.user-profile-card__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-profile-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.user-profile-card__name {
+  font-weight: 600;
+  color: #333;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-profile-card__status {
+  margin: 0;
+  color: #666;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group--mt {
+  margin-top: 12px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: #666;
+}
+
+.profile-input {
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+  color: #333;
+  cursor: default;
+  transition: border-color 0.2s;
+  width: 70%;
+  box-sizing: border-box;
+}
+
+.profile-input:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+
+.profile-page {
+  flex: 1;
+  min-width: 0;
+}
+
+
+.profile-page__layout {
+  display: flex;
+  gap: 24px;
+  margin: 0 auto;
+  max-width: 100%;
+  padding: 20px;
+}
+
+.profile-page__sidebar {
+  flex-shrink: 0;
+  padding: 16px;
+}
+
+
+.profile-page__back-button {
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  background: #f0f0f0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-page__back-button:hover {
+  background: #e0e0e0;
+}
+
+
+.profile-page__title {
+  margin: 0 0 24px 0;
+}
+
+
+.profile-section {
+  margin-bottom: 32px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+
+.profile-section__header {
+  margin: 0 0 16px 0;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+.profile-section__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  background: #e3f2fd;
+  color: #1976d2;
+  margin-left: 8px;
+}
+
+
+.profile-section__grid {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+
+.profile-section__grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.profile-section__grid::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.profile-section__grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.profile-section__empty {
+  padding: 24px;
+  text-align: center;
+  color: #999;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px dashed #ddd;
+}
+
+
+.cat-card {
+  position: relative;
+  background: #f9f9f9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+}
+
+
+.cat-card--clickable {
+  cursor: pointer;
+}
+
+.cat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+.cat-card__image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+
+.cat-card__info {
+  padding: 12px;
+}
+
+
+.cat-card__name {
+  margin: 0 0 6px 0;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.cat-card__meta {
+  color: #666;
+  margin: 3px 0;
+}
+
+
+.cat-card__remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+  z-index: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cat-card__remove:hover {
+  background: #ffebee;
+  transform: scale(1.1);
+}

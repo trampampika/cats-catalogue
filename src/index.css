@@ -15,6 +15,55 @@ body {
   position: relative;
   overflow-x: hidden;
 }
+:root {
+  /* 1. ОДИН СТИЛЬ (Семейство) */
+  /* Подключаем шрифт через @font-face или Google Fonts в <head> */
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Ограничиваем начертание (стиль) */
+  --font-weight-regular: 400;
+  --font-weight-bold: 600; /* если нужен акцент, но в рамках одного стиля */
+
+  /* 2. ТРИ РАЗМЕРА */
+  /* Лучше использовать rem для доступности и масштабирования */
+  --font-size-sm: 0.875rem; /* 14px - для подписей, мелкого текста */
+  --font-size-md: 1rem;     /* 16px - базовый размер для параграфов */
+  --font-size-lg: 1.5rem;   /* 24px - для заголовков */
+
+  /* Базовая высота строки, чтобы текст «дышал» */
+  --line-height-base: 1.5;
+}
+
+/* Сброс и базовые настройки */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-base);
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+h1, h2, h3, h4, h5, h6, p, span, div, button, input, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
 
 body::before,
 body::after {
@@ -131,7 +180,6 @@ body::after {
 
 .icon-wrapper::before {
   content: "💬";
-  font-size: clamp(32px, 7vw, 44px);
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
 
@@ -147,7 +195,6 @@ body::after {
 
 .header h1 {
   color: #0f172a;
-  font-size: clamp(24px, 5vw, 36px);
   margin-bottom: clamp(8px, 2vw, 12px);
   font-weight: 700;
   letter-spacing: -0.5px;
@@ -156,7 +203,6 @@ body::after {
 
 .header p {
   color: #64748b;
-  font-size: clamp(14px, 3vw, 17px);
   font-weight: 400;
   line-height: 1.5;
   padding: 0 10px;
@@ -171,7 +217,6 @@ label {
   color: #1e293b;
   font-weight: 600;
   margin-bottom: clamp(8px, 2vw, 10px);
-  font-size: clamp(14px, 2.5vw, 15px);
   letter-spacing: -0.2px;
 }
 
@@ -183,7 +228,6 @@ textarea {
   padding: clamp(12px, 2.5vw, 14px) clamp(14px, 3vw, 18px);
   border: 2px solid #e2e8f0;
   border-radius: clamp(10px, 2vw, 12px);
-  font-size: clamp(14px, 2.5vw, 15px);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   font-family: inherit;
   background: white;
@@ -229,7 +273,6 @@ select {
   color: white;
   border: none;
   border-radius: clamp(10px, 2vw, 12px);
-  font-size: clamp(15px, 3vw, 17px);
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -332,13 +375,9 @@ select {
   }
 
   .rating-option label {
-    font-size: 13px;
     min-height: 42px;
   }
 
-  .star-rating label {
-    font-size: 28px;
-  }
 }
 
 @media (min-width: 1200px) {

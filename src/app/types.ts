@@ -22,7 +22,7 @@ export interface Cat {
   requestType: string;
   gender: string;
   city: string;
-    specialNeeds: boolean | string
+  specialNeeds?: boolean | string
   color: string;
   needs?: string[];
   description?: string;
@@ -42,5 +42,6 @@ export interface CatFormData {
   color: string;
   gender: string;
   requestType: string;
-  specialNeeds: string;
+  specialNeeds: boolean
+  needs: string[] | string | undefined;
 }

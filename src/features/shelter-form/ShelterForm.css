@@ -1,0 +1,435 @@
+.shelter-form__container {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+
+.shelter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+
+.shelter-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shelter-form__group label {
+ /* font-size: 14px;*/
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+
+.shelter-form select,
+.shelter-form input[type="text"],
+.shelter-form input[type="checkbox"] {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.shelter-form select:focus,
+.shelter-form input[type="text"]:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+.shelter-form select:disabled,
+.shelter-form input:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.shelter-form__group input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+
+.shelter-form__special-needs {
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.shelter-form__section-label {
+  display: block;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.shelter-form__checkbox-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.shelter-form__checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #444;
+}
+
+.shelter-form__checkbox-item input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+
+.shelter-form__colors-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.shelter-form__colors-wrapper > label {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #333;
+}
+
+
+.shelter-form__submit {
+  padding: 12px 24px;
+  font-weight: 500;
+  color: #fff;
+  background: #1976d2;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.shelter-form__submit:hover {
+  background: #1565c0;
+}
+
+.shelter-form__submit:active {
+  transform: translateY(1px);
+}
+
+.shelter-form__submit:disabled {
+  background: #bdbdbd;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .shelter-form {
+    padding: 16px;
+  }
+
+  .shelter-form__colors-wrapper {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+
+  .shelter-form__submit {
+    width: 100%;
+  }
+}
+
+
+.shelter-form__group--hidden {
+  display: none;
+}
+
+.shelter-form__checkbox-item--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.shelter-form--disabled input,
+.shelter-form--disabled select,
+.shelter-form--disabled textarea {
+  background-color: #f5f5f5 !important;
+  color: #999 !important;
+  border-color: #d9d9d9 !important;
+  cursor: not-allowed !important;
+  opacity: 0.7 !important;
+}
+
+.shelter-form--disabled .ant-input-number {
+  background-color: #f5f5f5 !important;
+  border-color: #d9d9d9 !important;
+  cursor: not-allowed !important;
+}
+
+.shelter-form--disabled .ant-input-number-input {
+  background-color: #f5f5f5 !important;
+  color: #999 !important;
+}
+
+.shelter-form--disabled .ant-slider-disabled {
+  cursor: not-allowed !important;
+  opacity: 0.5 !important;
+}
+
+.shelter-form--disabled .ant-slider-disabled .ant-slider-track {
+  background-color: #d9d9d9 !important;
+}
+
+.shelter-form--disabled .ant-slider-disabled .ant-slider-handle {
+  border-color: #d9d9d9 !important;
+  background-color: #f5f5f5 !important;
+}
+
+.shelter-form--disabled .ant-checkbox-disabled .ant-checkbox-inner {
+  background-color: #f5f5f5 !important;
+  border-color: #d9d9d9 !important;
+}
+
+.shelter-form--disabled .ant-select-disabled .ant-select-selector {
+  background-color: #f5f5f5 !important;
+  color: #999 !important;
+  border-color: #d9d9d9 !important;
+  cursor: not-allowed !important;
+}
+
+.shelter-form--disabled .shelter-form__submit {
+  background-color: #d9d9d9 !important;
+  color: #999 !important;
+  border-color: #d9d9d9 !important;
+  cursor: not-allowed !important;
+}
+
+.shelter-form--disabled label {
+  color: #999 !important;
+  cursor: not-allowed !important;
+}
+
+.shelter-form--disabled .request-type-field select {
+  background-color: #fff !important;
+  color: #333 !important;
+  border-color: #ccc !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+}
+
+.shelter-form--disabled .request-type-field select:focus {
+  border-color: #1976d2 !important;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1) !important;
+}
+
+.shelter-form--disabled .request-type-field label {
+  color: #333 !important;
+  cursor: pointer !important;
+}
+
+
+/* ============================================
+   ColorField — стили для выбора окраса
+   ============================================ */
+
+.color-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.color-field > label {
+  font-weight: 500;
+  color: #333;
+}
+
+.color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Скрываем нативный чекбокс */
+.color-option input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Сам "чип" с цветом */
+.color-option {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  background-color: #f0f0f0;
+  color: #333;
+  border-radius: 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+  border: none;
+}
+
+/* Hover */
+.color-option:hover {
+  background-color: #dcdcdc;
+}
+
+/* Активное нажатие */
+.color-option:active {
+  transform: scale(0.97);
+}
+
+/* Выбранный цвет */
+.color-option input[type="checkbox"]:checked + .color-option,
+.color-option:has(input[type="checkbox"]:checked) {
+  background-color: #1976d2;
+  color: #fff;
+}
+
+/* Hover для выбранного */
+.color-option:has(input[type="checkbox"]:checked):hover {
+  background-color: #1565c0;
+}
+
+/* Disabled состояние */
+.color-option:has(input[type="checkbox"]:disabled) {
+  background-color: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.color-option:has(input[type="checkbox"]:disabled):hover {
+  background-color: #f5f5f5;
+}
+
+/* Disabled + checked */
+.color-option:has(input[type="checkbox"]:disabled):has(input[type="checkbox"]:checked) {
+  background-color: #90caf9;
+  color: #fff;
+}
+
+
+/* ============================================
+   SpecialNeedsList — кастомные квадратные чекбоксы
+   ============================================ */
+
+.special-needs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.special-need-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  color: #333;
+}
+
+/* Скрываем нативный чекбокс (с !important чтобы переопределить общие стили формы) */
+.special-need-checkbox__input {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  pointer-events: none !important;
+}
+
+/* Кастомный квадрат */
+.special-need-checkbox__box {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background-color: #e8e8e8;
+  border-radius: 4px;
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+/* Галочка (появляется при checked) */
+.special-need-checkbox__box::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+/* Hover — более тёмный серый */
+.special-need-checkbox:hover .special-need-checkbox__box {
+  background-color: #c8c8c8;
+}
+
+/* Active — лёгкое нажатие */
+.special-need-checkbox:active .special-need-checkbox__box {
+  transform: scale(0.95);
+}
+
+/* Checked — синий квадрат с галочкой */
+.special-need-checkbox__input:checked + .special-need-checkbox__box {
+  background-color: #1976d2;
+}
+
+.special-need-checkbox__input:checked + .special-need-checkbox__box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* Hover для checked */
+.special-need-checkbox:hover .special-need-checkbox__input:checked + .special-need-checkbox__box {
+  background-color: #1565c0;
+}
+
+/* Disabled состояние */
+.special-need-checkbox--disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.special-need-checkbox--disabled .special-need-checkbox__box {
+  background-color: #f0f0f0;
+}
+
+.special-need-checkbox--disabled:hover .special-need-checkbox__box {
+  background-color: #f0f0f0;
+}
+
+/* Disabled + checked */
+.special-need-checkbox--disabled .special-need-checkbox__input:checked + .special-need-checkbox__box {
+  background-color: #90caf9;
+}
+
+.special-need-checkbox__label {
+  line-height: 1;
+}

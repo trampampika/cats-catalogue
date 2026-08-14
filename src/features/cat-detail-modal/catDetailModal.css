@@ -1,0 +1,171 @@
+.cat-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.cat-modal-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  position: relative;
+  color: #111;
+}
+
+.cat-modal-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+ /* font-size: 24px;*/
+  cursor: pointer;
+  color: #666;
+  z-index: 1;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-modal-like-btn {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #e0e0e0;
+  background: #fff;
+  cursor: pointer;
+ /* font-size: 20px;*/
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 1;
+}
+
+.cat-modal-like-btn.liked {
+  background: #ffebee;
+}
+
+.cat-modal-like-btn:hover {
+  border-color: #f44336;
+  transform: scale(1.1);
+}
+
+.cat-modal-like-btn.liked:hover {
+  border-color: #c62828;
+  transform: scale(1.1);
+}
+
+.cat-modal-image {
+  width: 350px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 16px auto;
+  background: #f0f0f0;
+}
+
+.cat-modal-title {
+  margin: 0 0 12px;
+ /* font-size: 20px;*/
+  text-align: center;
+}
+
+.cat-modal-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.cat-modal-label {
+  color: #666;
+}
+
+.cat-modal-full-width {
+  grid-column: 1 / -1;
+}
+
+.cat-modal-description {
+  margin: 0 0 20px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.cat-modal-actions-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.cat-modal-action-btn {
+  flex: 1;
+  padding: 10px 12px;
+  background: #4f46e5;
+  color: #fff;
+  border: 2px solid #4f46e5;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cat-modal-action-btn.added {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 2px solid #4caf50;
+  cursor: not-allowed;
+}
+
+.cat-modal-action-btn.breeding {
+  background: #7c3aed;
+  border: 2px solid #7c3aed;
+}
+
+.cat-modal-action-btn:hover:not(:disabled):not(.added) {
+  background: #4338ca;
+  transform: translateY(-2px);
+}
+
+.cat-modal-action-btn.breeding:hover:not(:disabled):not(.added) {
+  background: #6d28d9;
+}
+
+.cat-modal-close-bottom-btn {
+  width: 100%;
+  padding: 12px;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.cat-modal-close-bottom-btn:hover {
+  background: #4338ca;
+}
