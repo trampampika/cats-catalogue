@@ -61,29 +61,43 @@ body::after {
 
 .cells-grid-wrapper {
   display: flex;
+  flex-wrap: wrap; /* ✅ Перенос на новую строку */
+  gap: 16px; /* ✅ Отступы между элементами */
   padding: 16px 24px;
+  max-width: 1200px; /* ✅ Ограничение ширины */
+  margin: 0 auto; /* ✅ Центрирование */
+  justify-content: center; /* ✅ Выравнивание по центру */
 }
 
 .cat-cells-grid-wrapper {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* ✅ Адаптивные колонки */
   grid-template-rows: auto;
   align-items: start;
   align-content: start;
   gap: 16px;
   max-height: 830px;
-  width: 900px;
+  max-width: 1200px; /* ✅ Вместо фиксированной ширины */
+  width: 100%; /* ✅ */
+  margin: 0 auto; /* ✅ Центрирование */
+  padding: 0 20px; /* ✅ Отступы по бокам */
   overflow-x: hidden;
 }
 
 @media (max-width: 768px) {
+  .cat-cells-grid-wrapper { /* ✅ Правильный класс */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    max-height: none; /* ✅ Убираем ограничение высоты на мобильных */
+  }
+
   .cells-grid-wrapper {
-    grid-template-columns: repeat(2, 1fr);
+    flex-direction: column; /* ✅ На мобильных элементы друг под другом */
+    align-items: stretch;
   }
 }
 
 @media (max-width: 480px) {
-  .cells-grid-wrapper {
+  .cat-cells-grid-wrapper {
     grid-template-columns: 1fr;
   }
 }
