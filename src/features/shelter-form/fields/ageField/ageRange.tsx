@@ -69,17 +69,6 @@ export const AgeRange = ({
             value={displayValue}
             onChange={onSliderChange}
             disabled={disabled}
-            getPopupContainer={(triggerNode) =>
-              triggerNode.parentNode as HTMLElement
-            }
-            tooltip={
-              disabled
-                ? false
-                : {
-                    open: false,
-                    overlayClassName: "age-range-tooltip",
-                  }
-            }
           />
         </Col>
         <Col span={8}>

@@ -1,11 +1,11 @@
-export type RequestTypeKey = "breeding" | "meeting";
+export type RequestTypeKey = "breeding" | "meeting" ;
 export interface CityOption {
   label: string;
   value?: string | number;
 }
 
 export type ShelterFilters = {
-  requestType: RequestTypeKey;
+  requestType?: RequestTypeKey;
   age: [number, number];
   destination: string;
   gender?: string;

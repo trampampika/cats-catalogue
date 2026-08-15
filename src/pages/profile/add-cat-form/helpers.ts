@@ -40,16 +40,18 @@ export const createNewCat = (data: CatFormData, imgData: string): Cat => {
 };
 
 export const extractImageFromPhotos = (
-  photos: CatFormData["photos"]
+  photos: unknown
 ): string | null => {
-  if (!photos) return null;
+  if (!photos) {
+    return null;
+  }
 
   if (typeof photos === "string") {
     return photos;
   }
 
   if (typeof photos === "object" && "img" in photos) {
-    return photos.img as string;
+    return (photos as { img: string }).img;
   }
 
   return null;

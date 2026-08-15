@@ -6,6 +6,12 @@ export const ProfileIcon = () => {
 
   return (
     <button
+    style={{
+          position: "fixed",
+          top: 16,
+          right: 16,
+          zIndex: 1000,
+        }}
       onClick={() => navigate("/profile")}
       className="profile-icon-button"
       aria-label="Личный кабинет"

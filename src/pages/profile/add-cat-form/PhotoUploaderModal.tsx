@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, type ChangeEvent } from "react";
-import type { Cat } from "./types";
+import type { Cat } from "../../../app/types";
 import {
   IMAGE_CONSTANTS,
   createUserCat,

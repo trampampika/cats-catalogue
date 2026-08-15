@@ -17,14 +17,7 @@ export default function App() {
 
   return (
     <>
-      <ProfileIcon
-        style={{
-          position: "fixed",
-          top: 16,
-          right: 16,
-          zIndex: 1000,
-        }}
-      />
+      <ProfileIcon/>
 
       <Routes>
         <Route

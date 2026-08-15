@@ -1,4 +1,4 @@
-import type { Cat } from '../types';
+import type { Cat } from '../../../app/types';
 
 export interface CatSectionProps {
   title: string;

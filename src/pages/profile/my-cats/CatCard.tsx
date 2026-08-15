@@ -1,4 +1,4 @@
-import type { Cat } from "../add-cat-form/types";
+import type { Cat } from "../../../app/types";
 
 const getAgeForm = (age: number): string => {
   if (age === 1) return "год";

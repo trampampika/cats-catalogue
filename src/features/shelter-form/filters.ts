@@ -1,7 +1,7 @@
-import type { ShelterFilters } from "../types";
+import type { ShelterFilters } from "../../app/types";
 
 export const INITIAL_FILTERS: ShelterFilters = {
-  requestType: "",
+  requestType: undefined,
   age: [0, 40],
   destination: "shelter",
   gender: undefined,
