@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { CatSection } from "./my-cats/CatSection.tsx";
 import { MyCatSection } from "./my-cats/MyCatSection.tsx";
 import { useCatContext } from "../../app/providers/CatProvider.tsx";
+import freddieAvatar from "../../assets/images/profileAvatar/freddie-mercury-cats.jpg";
 import "./ProfilePage.css";
 
 export const ProfilePage: React.FC = () => {
@@ -24,7 +25,7 @@ export const ProfilePage: React.FC = () => {
   const firstName = "Иван";
   const lastName = "Иванов";
   const role = "Владелец котов";
-  const avatarUrl = "src/assets/images/profileAvatar/freddie-mercury-cats.jpg";
+  const avatarUrl = freddieAvatar;
   const defaultAvatar = "https://via.placeholder.com/150?text=👤";
 
   return (
